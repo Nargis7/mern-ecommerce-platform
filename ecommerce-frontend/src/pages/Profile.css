@@ -1,0 +1,86 @@
+
+.profile-page {
+  background: #eaeded;
+  min-height: 75vh;
+  padding: 35px 15px;
+}
+
+.profile-container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.profile-container h1 {
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #111;
+}
+
+.profile-container h2 {
+  font-size: 19px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.profile-container label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.profile-container input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.profile-container input:focus {
+  outline: 2px solid #e77600;
+}
+
+.save-profile-btn,
+.back-home-btn,
+.profile-login-message button {
+  padding: 11px 20px;
+  border: 1px solid #a88734;
+  border-radius: 5px;
+  background: #ffd814;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.save-profile-btn {
+  width: 100%;
+}
+
+.save-profile-btn:hover,
+.back-home-btn:hover {
+  background: #f7ca00;
+}
+
+.back-home-btn {
+  background: white;
+  border-color: #aaa;
+}
+
+.profile-success {
+  color: #067d3e;
+  background: #eaf7ee;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.profile-login-message {
+  text-align: center;
+  padding: 70px 15px;
+}
