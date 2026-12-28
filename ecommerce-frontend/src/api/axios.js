@@ -1,7 +1,8 @@
+
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://mern-ecommerce-platform-2.onrender.com/",
+  baseURL: "https://mern-ecommerce-platform-2.onrender.com/api",
   headers: {
     "Content-Type": "application/json",
   },
