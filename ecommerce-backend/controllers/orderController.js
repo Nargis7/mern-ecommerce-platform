@@ -1,8 +1,20 @@
+
+const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const Cart = require("../models/Cart");
+const Product = require("../models/Product");
 
-// Place Order
+// Custom error helper
+const createError = (message, statusCode = 400) => {
+  const error = new Error(message);
+  error.statusCode = statusCode;
+  return error;
+};
+
+// PLACE ORDER
 const placeOrder = async (req, res) => {
+  const session = await mongoose.startSession();
+
   try {
     const { shippingAddress, paymentMethod = "COD" } = req.body;
 
@@ -12,54 +24,103 @@ const placeOrder = async (req, res) => {
       });
     }
 
-    const cart = await Cart.findOne({
-      user: req.user._id,
-    }).populate("items.product");
+    let createdOrder;
 
-    if (!cart || cart.items.length === 0) {
-      return res.status(400).json({
-        message: "Cart is empty",
-      });
-    }
+    await session.withTransaction(async () => {
+      const cart = await Cart.findOne({
+        user: req.user._id,
+      })
+        .session(session)
+        .populate("items.product");
 
-    let totalAmount = 0;
+      if (!cart || cart.items.length === 0) {
+        throw createError("Cart is empty", 400);
+      }
 
-    const orderItems = cart.items.map((item) => {
-      const product = item.product;
+      let totalAmount = 0;
+      const orderItems = [];
 
-      totalAmount += product.price * item.quantity;
+      for (const item of cart.items) {
+        const product = item.product;
 
-      return {
-        product: product._id,
-        quantity: item.quantity,
-        price: product.price,
-      };
+        if (!product) {
+          throw createError(
+            "A product in your cart is no longer available",
+            404
+          );
+        }
+
+        // Atomically check and decrease stock
+        const updatedProduct = await Product.findOneAndUpdate(
+          {
+            _id: product._id,
+            stock: { $gte: item.quantity },
+          },
+          {
+            $inc: { stock: -item.quantity },
+          },
+          {
+            new: true,
+            session,
+          }
+        );
+
+        if (!updatedProduct) {
+          throw createError(
+            `${product.title} is out of stock or has insufficient stock`,
+            400
+          );
+        }
+
+        const itemTotal = product.price * item.quantity;
+        totalAmount += itemTotal;
+
+        orderItems.push({
+          product: product._id,
+          quantity: item.quantity,
+          price: product.price,
+        });
+      }
+
+      const orders = await Order.create(
+        [
+          {
+            user: req.user._id,
+            items: orderItems,
+            totalAmount,
+            shippingAddress,
+            paymentMethod,
+          },
+        ],
+        { session }
+      );
+
+      createdOrder = orders[0];
+
+      // Empty cart only after successful order creation
+      await Cart.updateOne(
+        { user: req.user._id },
+        { $set: { items: [] } },
+        { session }
+      );
     });
 
-    const order = await Order.create({
-      user: req.user._id,
-      items: orderItems,
-      totalAmount,
-      shippingAddress,
-      paymentMethod,
-    });
-
-    cart.items = [];
-    await cart.save();
-
-    res.status(201).json({
+    return res.status(201).json({
       message: "Order placed successfully",
-      order,
+      order: createdOrder,
     });
   } catch (error) {
-    res.status(500).json({
-      message: "Failed to place order",
-      error: error.message,
+    console.error("Place order error:", error);
+
+    return res.status(error.statusCode || 500).json({
+      message: error.message || "Failed to place order",
     });
+  } finally {
+    await session.endSession();
   }
 };
 
-// Get My Orders
+// GET MY ORDERS
 const getMyOrders = async (req, res) => {
   try {
     const orders = await Order.find({
@@ -68,19 +129,20 @@ const getMyOrders = async (req, res) => {
       .populate("items.product")
       .sort({ createdAt: -1 });
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Orders fetched successfully",
       orders,
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Get my orders error:", error);
+
+    return res.status(500).json({
       message: "Failed to fetch orders",
-      error: error.message,
     });
   }
 };
 
-// Get All Orders - Admin Only
+// GET ALL ORDERS - ADMIN ONLY
 const getAllOrders = async (req, res) => {
   try {
     const orders = await Order.find()
@@ -88,20 +150,21 @@ const getAllOrders = async (req, res) => {
       .populate("items.product")
       .sort({ createdAt: -1 });
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "All orders fetched successfully",
       count: orders.length,
       orders,
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Get all orders error:", error);
+
+    return res.status(500).json({
       message: "Failed to fetch all orders",
-      error: error.message,
     });
   }
 };
 
-// Get Single Order
+// GET SINGLE ORDER
 const getOrderById = async (req, res) => {
   try {
     const order = await Order.findOne({
@@ -115,61 +178,94 @@ const getOrderById = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Order fetched successfully",
       order,
     });
   } catch (error) {
-    res.status(500).json({
+    console.error("Get order error:", error);
+
+    return res.status(500).json({
       message: "Failed to fetch order",
-      error: error.message,
     });
   }
 };
 
-// Cancel My Order - Logged in User
+// CANCEL ORDER - LOGGED IN USER
 const cancelMyOrder = async (req, res) => {
+  const session = await mongoose.startSession();
+
   try {
-    const order = await Order.findOne({
-      _id: req.params.id,
-      user: req.user._id,
+    let cancelledOrder;
+
+    await session.withTransaction(async () => {
+      const order = await Order.findOne({
+        _id: req.params.id,
+        user: req.user._id,
+      }).session(session);
+
+      if (!order) {
+        throw createError("Order not found", 404);
+      }
+
+      if (order.orderStatus === "Cancelled") {
+        throw createError("Order is already cancelled", 400);
+      }
+
+      if (order.orderStatus !== "Processing") {
+        throw createError(
+          "Only processing orders can be cancelled",
+          400
+        );
+      }
+
+      // Restore stock for every ordered product
+      for (const item of order.items) {
+        const product = await Product.findByIdAndUpdate(
+          item.product,
+          {
+            $inc: { stock: item.quantity },
+          },
+          {
+            new: true,
+            session,
+          }
+        );
+
+        if (!product) {
+          throw createError(
+            "A product could not be found while restoring stock",
+            404
+          );
+        }
+      }
+
+      order.orderStatus = "Cancelled";
+
+      await order.save({ session });
+
+      cancelledOrder = order;
     });
 
-    if (!order) {
-      return res.status(404).json({
-        message: "Order not found",
-      });
-    }
-
-    if (order.orderStatus === "Cancelled") {
-      return res.status(400).json({
-        message: "Order is already cancelled",
-      });
-    }
-
-    if (order.orderStatus !== "Processing") {
-      return res.status(400).json({
-        message: "Only processing orders can be cancelled",
-      });
-    }
-
-    order.orderStatus = "Cancelled";
-    await order.save();
-
-    res.status(200).json({
+    return res.status(200).json({
       message: "Order cancelled successfully",
-      order,
+      order: cancelledOrder,
     });
   } catch (error) {
-    res.status(500).json({
-      message: "Failed to cancel order",
-      error: error.message,
+    console.error("Cancel order error:", error);
+
+    return res.status(error.statusCode || 500).json({
+      message: error.message || "Failed to cancel order",
     });
+  } finally {
+    await session.endSession();
   }
 };
 
-// Update Order Status - Admin Only
+// UPDATE ORDER STATUS - ADMIN ONLY
 const updateOrderStatus = async (req, res) => {
+  const session = await mongoose.startSession();
+
   try {
     const { orderStatus } = req.body;
 
@@ -186,31 +282,80 @@ const updateOrderStatus = async (req, res) => {
       });
     }
 
-    const order = await Order.findByIdAndUpdate(
-      req.params.id,
-      { orderStatus },
-      { new: true, runValidators: true }
-    );
+    let updatedOrder;
 
-    if (!order) {
-      return res.status(404).json({
-        message: "Order not found",
-      });
-    }
+    await session.withTransaction(async () => {
+      const order = await Order.findById(req.params.id).session(
+        session
+      );
 
-    res.status(200).json({
+      if (!order) {
+        throw createError("Order not found", 404);
+      }
+
+      if (order.orderStatus === "Cancelled") {
+        throw createError(
+          "A cancelled order cannot be reopened",
+          400
+        );
+      }
+
+      if (
+        order.orderStatus === "Delivered" &&
+        orderStatus === "Cancelled"
+      ) {
+        throw createError(
+          "A delivered order cannot be cancelled",
+          400
+        );
+      }
+
+      // Restore stock when admin cancels an order
+      if (orderStatus === "Cancelled") {
+        for (const item of order.items) {
+          const product = await Product.findByIdAndUpdate(
+            item.product,
+            {
+              $inc: { stock: item.quantity },
+            },
+            {
+              new: true,
+              session,
+            }
+          );
+
+          if (!product) {
+            throw createError(
+              "A product could not be found while restoring stock",
+              404
+            );
+          }
+        }
+      }
+
+      order.orderStatus = orderStatus;
+
+      await order.save({ session });
+
+      updatedOrder = order;
+    });
+
+    return res.status(200).json({
       message: "Order status updated successfully",
-      order,
+      order: updatedOrder,
     });
   } catch (error) {
-    res.status(500).json({
-      message: "Failed to update order status",
-      error: error.message,
+    console.error("Update order status error:", error);
+
+    return res.status(error.statusCode || 500).json({
+      message: error.message || "Failed to update order status",
     });
+  } finally {
+    await session.endSession();
   }
 };
 
-// Export Functions
+// EXPORT FUNCTIONS
 module.exports = {
   placeOrder,
   getMyOrders,
