@@ -1,7 +1,9 @@
+
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import API from "../api/axios";
+import ProductCard from "../components/ProductCard/ProductCard";
 import "./ShoppingCategory.css";
 
 const categoryInfo = {
@@ -77,7 +79,8 @@ const ShoppingCategory = () => {
 
         if (categorySlug === "mega-sale") {
           fetchedProducts = fetchedProducts.filter(
-            (product) => product.originalPrice > product.price
+            (product) =>
+              Number(product.originalPrice) > Number(product.price)
           );
         }
 
@@ -92,24 +95,28 @@ const ShoppingCategory = () => {
     fetchProducts();
   }, [categorySlug]);
 
-  // Open product details using product ID
+  // Open Product Details
   const handleProductClick = (product) => {
     navigate(`/product-details/${product._id}`);
   };
 
-  const handleAddToCart = (product) => {
-    addToCart({
-      id: product._id,
-      name: product.title,
-      price: `₹${product.price.toLocaleString("en-IN")}`,
-      image: product.image,
-      category: product.category,
-    });
+  // Add to Cart
+  const handleAddToCart = async (product) => {
+    try {
+      await addToCart(product);
+    } catch (err) {
+      console.error("Unable to add product to cart:", err);
+    }
   };
 
-  const handleBuyNow = (product) => {
-    handleAddToCart(product);
-    navigate("/cart");
+  // Buy Now
+  const handleBuyNow = async (product) => {
+    try {
+      await addToCart(product);
+      navigate("/cart");
+    } catch (err) {
+      console.error("Unable to buy product:", err);
+    }
   };
 
   if (!currentCategory) {
@@ -118,11 +125,14 @@ const ShoppingCategory = () => {
 
   return (
     <div className="shopping-category-page">
-      <h1>{currentCategory.title}</h1>
 
-      <p className="shopping-subtitle">
-        Discover amazing products at great prices!
-      </p>
+      <div className="shopping-category-heading">
+        <h1>{currentCategory.title}</h1>
+
+        <p className="shopping-subtitle">
+          Discover amazing products at great prices!
+        </p>
+      </div>
 
       {loading && <p>Loading products...</p>}
 
@@ -132,47 +142,22 @@ const ShoppingCategory = () => {
         <p>No products available in this category.</p>
       )}
 
-      <div className="shopping-products-grid">
-        {products.map((product) => (
-          <div className="shopping-product-card" key={product._id}>
-            <img
-              src={product.image}
-              alt={product.title}
-              onClick={() => handleProductClick(product)}
-              style={{ cursor: "pointer" }}
+      {!loading && !error && products.length > 0 && (
+        <div className="shopping-products-grid">
+
+          {products.map((product) => (
+            <ProductCard
+              key={product._id}
+              product={product}
+              onProductClick={handleProductClick}
+              onAddToCart={handleAddToCart}
+              onBuyNow={handleBuyNow}
             />
+          ))}
 
-            <div className="shopping-product-info">
-              <h3
-                onClick={() => handleProductClick(product)}
-                style={{ cursor: "pointer" }}
-              >
-                {product.title}
-              </h3>
+        </div>
+      )}
 
-              <h2>
-                ₹{product.price.toLocaleString("en-IN")}
-              </h2>
-
-              {product.originalPrice > product.price && (
-                <p>
-                  <del>
-                    ₹{product.originalPrice.toLocaleString("en-IN")}
-                  </del>
-                </p>
-              )}
-
-              <button onClick={() => handleAddToCart(product)}>
-                Add to Cart
-              </button>
-
-              <button onClick={() => handleBuyNow(product)}>
-                Buy Now
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   );
 };

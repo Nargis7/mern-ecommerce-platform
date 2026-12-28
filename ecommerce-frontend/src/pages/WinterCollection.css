@@ -1,105 +1,786 @@
 
-.category-page {
-  padding: 30px 40px;
-  background: #f3f4f6;
-  min-height: 100vh;
-}
 
-.category-title {
-  font-size: 28px;
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 25px;
-  padding-bottom: 15px;
-  border-bottom: 2px solid #ddd;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-}
-
-.product-card {
-  background: #fff;
-  padding: 18px;
-  border-radius: 8px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-}
-
-.product-card img {
+.winter-page {
   width: 100%;
-  height: 230px;
-  object-fit: contain;
-  cursor: pointer;
-  margin-bottom: 12px;
+  min-height: 100vh;
+  background: #faf7f3;
+  color: #40362f;
+  overflow: hidden;
 }
 
-.product-card h3 {
-  font-size: 16px;
-  color: #222;
-  min-height: 42px;
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.winter-hero {
+  min-height: 480px;
+  padding: 75px 9%;
+  background: linear-gradient(115deg, #eee3dc, #e8d9d0, #f5eee8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.winter-hero-content {
+  max-width: 540px;
+  position: relative;
+  z-index: 2;
+}
+
+.winter-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: #94736b;
+  margin-bottom: 25px;
+}
+
+.winter-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -2px;
+  color: #443831;
+  margin: 0 0 22px;
+}
+
+.winter-hero h1 span {
+  color: #ad7772;
+  font-style: italic;
+}
+
+.winter-hero-content > p {
+  max-width: 420px;
+  color: #78675e;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.winter-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 14px 25px;
+  background: #a97570;
+  color: white;
+  border: 1px solid #a97570;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.winter-explore-btn:hover {
+  background: #79534f;
+  border-color: #79534f;
+  transform: translateY(-3px);
+}
+
+/* HERO DECORATION */
+
+.winter-hero-decoration {
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 1px solid rgba(150, 112, 103, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-right: 5%;
+}
+
+.winter-hero-decoration::before {
+  content: "";
+  position: absolute;
+  width: 275px;
+  height: 275px;
+  border-radius: 50%;
+  border: 1px solid rgba(150, 112, 103, 0.3);
+}
+
+.winter-hero-decoration::after {
+  content: "";
+  position: absolute;
+  width: 205px;
+  height: 205px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.winter-snowflake {
+  position: absolute;
+  color: #a77c75;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.winter-snowflake-one {
+  width: 45px;
+  height: 45px;
+  top: 35px;
+  right: 55px;
+}
+
+.winter-snowflake-two {
+  width: 30px;
+  height: 30px;
+  bottom: 55px;
+  left: 35px;
+}
+
+.winter-snowflake-three {
+  width: 24px;
+  height: 24px;
+  top: 90px;
+  left: 25px;
+}
+
+.winter-hero-circle {
+  z-index: 3;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: 4px;
+  text-align: center;
+  color: #8e6861;
+}
+
+/* =========================================
+   COLLECTION SECTION
+========================================= */
+
+.winter-collection-section {
+  padding: 75px 7%;
+  scroll-margin-top: 30px;
+}
+
+.winter-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 38px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid #e8ded7;
+}
+
+.winter-section-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #ae8079;
+}
+
+.winter-section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 39px;
+  font-weight: 400;
+  color: #443831;
+  margin: 12px 0 8px;
+}
+
+.winter-section-heading p {
+  font-size: 14px;
+  color: #88786e;
+  margin: 0;
+}
+
+.winter-product-count {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #947b70;
+  white-space: nowrap;
+  padding-bottom: 5px;
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.winter-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.winter-product-card {
+  background: #fff;
+  border: 1px solid #eee6df;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+}
+
+.winter-product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(75, 54, 43, 0.1);
+}
+
+/* PRODUCT IMAGE */
+
+.winter-product-image {
+  height: 290px;
+  background: #f0e9e3;
+  position: relative;
+  overflow: hidden;
+}
+
+.winter-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.6s ease;
+}
+
+.winter-product-card:hover .winter-product-image img {
+  transform: scale(1.06);
+}
+
+.winter-product-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(250, 247, 243, 0.95);
+  color: #87645e;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding: 8px 11px;
+}
+
+.winter-quick-view {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translate(-50%, 15px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 11px 17px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #514139;
+  border: none;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.3s ease;
+}
+
+.winter-product-card:hover .winter-quick-view {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* PRODUCT INFORMATION */
+
+.winter-product-info {
+  padding: 19px 17px 20px;
+}
+
+.winter-product-category {
+  font-size: 10px;
+  color: #a77b74;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.winter-product-info h3 {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #443831;
+  line-height: 1.5;
+  min-height: 50px;
   margin: 10px 0;
   cursor: pointer;
 }
 
-.product-price {
-  font-size: 18px;
-  font-weight: bold;
-  color: #b12704;
-  margin: 12px 0;
+.winter-product-info h3:hover {
+  color: #ad7772;
 }
 
-.product-card button {
-  width: 100%;
-  padding: 11px;
-  background: #ffd814;
-  border: 1px solid #fcd200;
-  border-radius: 20px;
-  font-size: 14px;
+.winter-product-price {
+  font-size: 17px;
   font-weight: 600;
+  color: #55453c;
+  margin: 12px 0 17px;
+}
+
+.winter-add-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  background: #a97570;
+  color: #fff;
+  border: 1px solid #a97570;
+  font-size: 11px;
+  letter-spacing: 1px;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: 0.3s ease;
 }
 
-.product-card button:hover {
-  background: #f7ca00;
+.winter-add-btn:hover {
+  background: #79534f;
+  border-color: #79534f;
 }
 
-/* Tablet */
-@media (max-width: 1000px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
+/* =========================================
+   LOADING & EMPTY STATES
+========================================= */
+
+.winter-loading {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  color: #94766e;
+}
+
+.winter-loader {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #eadbd5;
+  border-top-color: #a97570;
+  border-radius: 50%;
+  animation: winter-spin 0.8s linear infinite;
+}
+
+@keyframes winter-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-/* Mobile */
-@media (max-width: 650px) {
-  .category-page {
-    padding: 20px 15px;
+.winter-loading p {
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+.winter-message {
+  grid-column: 1 / -1;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #a17c73;
+  padding: 30px;
+}
+
+.winter-message h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: #514139;
+  margin: 18px 0 8px;
+}
+
+.winter-message p {
+  color: #88786e;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 380px;
+}
+
+.winter-message button {
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: #a97570;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================================
+   BOTTOM EDITORIAL BANNER
+========================================= */
+
+.winter-bottom-banner {
+  margin: 10px 7% 75px;
+  padding: 48px 30px;
+  background: #eee3dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  text-align: left;
+  color: #a97570;
+}
+
+.winter-bottom-banner > div > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a17c73;
+}
+
+.winter-bottom-banner h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #493a32;
+  margin: 9px 0;
+}
+
+.winter-bottom-banner p {
+  font-size: 13px;
+  color: #88766c;
+  margin: 0;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode .winter-page {
+  background: #191614;
+  color: #eee3dc;
+}
+
+body.dark-mode .winter-hero {
+  background: linear-gradient(115deg, #302521, #392b27, #29211e);
+}
+
+body.dark-mode .winter-hero h1,
+body.dark-mode .winter-section-heading h2,
+body.dark-mode .winter-bottom-banner h2 {
+  color: #f1e5dc;
+}
+
+body.dark-mode .winter-hero-content > p,
+body.dark-mode .winter-section-heading p,
+body.dark-mode .winter-bottom-banner p {
+  color: #c0aaa0;
+}
+
+body.dark-mode .winter-section-heading {
+  border-color: #443630;
+}
+
+body.dark-mode .winter-product-card {
+  background: #28211e;
+  border-color: #443630;
+}
+
+body.dark-mode .winter-product-image {
+  background: #352b26;
+}
+
+body.dark-mode .winter-product-info h3,
+body.dark-mode .winter-product-price {
+  color: #eee3dc;
+}
+
+body.dark-mode .winter-bottom-banner {
+  background: #302521;
+}
+
+body.dark-mode .winter-message h3 {
+  color: #eee3dc;
+}
+
+body.dark-mode .winter-message p {
+  color: #c0aaa0;
+}
+
+body.dark-mode .winter-quick-view {
+  background: #29211e;
+  color: #eee3dc;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .winter-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .winter-hero-decoration {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 800px) {
+  .winter-hero {
+    min-height: 420px;
+    padding: 60px 7%;
+  }
+
+  .winter-hero-decoration {
+    width: 220px;
+    height: 220px;
+    margin-right: 0;
+  }
+
+  .winter-hero-decoration::before {
+    width: 175px;
+    height: 175px;
+  }
+
+  .winter-hero-decoration::after {
+    width: 125px;
+    height: 125px;
+  }
+
+  .winter-hero-circle {
+    font-size: 19px;
+  }
+
+  .winter-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .winter-product-image {
+    height: 260px;
+  }
+}
+
+@media (max-width: 550px) {
+  .winter-hero {
+    padding: 65px 7%;
+    min-height: 390px;
+  }
+
+  .winter-hero-decoration {
+    display: none;
+  }
+
+  .winter-hero h1 {
+    font-size: 48px;
+  }
+
+  .winter-hero-content > p {
+    font-size: 13px;
+  }
+
+  .winter-collection-section {
+    padding: 50px 5%;
+  }
+
+  .winter-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
     gap: 12px;
   }
 
-  .product-card {
-    padding: 10px;
+  .winter-section-heading h2 {
+    font-size: 31px;
   }
 
-  .product-card img {
-    height: 160px;
+  .winter-product-grid {
+    gap: 12px;
   }
 
-  .product-card h3 {
+  .winter-product-image {
+    height: 190px;
+  }
+
+  .winter-product-info {
+    padding: 13px 11px 14px;
+  }
+
+  .winter-product-info h3 {
     font-size: 14px;
+    min-height: 42px;
+  }
+
+  .winter-product-price {
+    font-size: 15px;
+  }
+
+  .winter-add-btn {
+    font-size: 10px;
+    padding: 10px 5px;
+  }
+
+  .winter-quick-view {
+    display: none;
+  }
+
+  .winter-bottom-banner {
+    margin: 0 5% 45px;
+    padding: 35px 18px;
+    gap: 13px;
+  }
+
+  .winter-bottom-banner h2 {
+    font-size: 23px;
+  }
+
+  .winter-bottom-banner p {
+    font-size: 12px;
+  }
+}
+/* =========================================
+   WINTER HERO - FULL BACKGROUND VIDEO
+========================================= */
+
+.winter-hero {
+  width: 100%;
+  height: 480px;
+  min-height: 480px;
+  padding: 50px 9%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #40362f;
+}
+
+/* BACKGROUND VIDEO */
+
+.winter-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: 0;
+}
+
+/* VIDEO OVERLAY */
+
+.winter-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(35, 27, 25, 0.76) 0%,
+    rgba(35, 27, 25, 0.50) 45%,
+    rgba(35, 27, 25, 0.12) 100%
+  );
+}
+
+/* HERO CONTENT */
+
+.winter-hero-content {
+  max-width: 540px;
+  width: 60%;
+  position: relative;
+  z-index: 2;
+}
+
+/* EYEBROW */
+
+.winter-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: #f1d5ce;
+  margin-bottom: 25px;
+}
+
+/* HEADING */
+
+.winter-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -2px;
+  color: #fff;
+  margin: 0 0 22px;
+}
+
+.winter-hero h1 span {
+  color: #edc5bd;
+  font-style: italic;
+}
+
+/* DESCRIPTION */
+
+.winter-hero-content > p {
+  max-width: 420px;
+  color: #f5eee7;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+/* EXPLORE BUTTON */
+
+.winter-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 14px 25px;
+  background: #a97570;
+  color: white;
+  border: 1px solid #a97570;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.winter-explore-btn:hover {
+  background: #79534f;
+  border-color: #79534f;
+  transform: translateY(-3px);
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+  .winter-hero {
+    height: 420px;
+    min-height: 420px;
+    padding: 50px 7%;
+  }
+
+  .winter-hero-content {
+    width: 75%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .winter-hero {
+    height: 390px;
+    min-height: 390px;
+    padding: 45px 7%;
+  }
+
+  .winter-hero-content {
+    width: 100%;
+  }
+
+  .winter-hero h1 {
+    font-size: 48px;
+  }
+
+  .winter-hero-content > p {
+    font-size: 13px;
+  }
+
+  .winter-hero-overlay {
+    background: rgba(35, 27, 25, 0.58);
   }
 }

@@ -1,315 +1,717 @@
 
-/* Main Navbar */
-.amazon-navbar {
+/* =========================================
+   BOUTIQUE NAVBAR - SOFT MINIMAL DESIGN
+========================================= */
+
+.boutique-navbar {
   width: 100%;
-  min-height: 65px;
-  background-color: #131921;
-  display: flex;
+  min-height: 88px;
+  padding: 14px 5%;
+  background: #F8F1EA;
+  color: #423B38;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 20px;
-  gap: 15px;
-  color: white;
+  gap: 30px;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-/* Hover Border */
-.nav-hover {
-  border: 1px solid transparent;
-  padding: 7px;
-  cursor: pointer;
-  border-radius: 2px;
-}
-
-.nav-hover:hover {
-  border: 1px solid white;
-}
-
-/* Logo */
-.nav-logo {
   position: relative;
-  min-width: 100px;
-  padding: 8px 5px 12px;
-  cursor: pointer;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(66, 59, 56, 0.08);
+  font-family: "Poppins", "Segoe UI", sans-serif;
 }
 
-.logo-text {
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: -1.5px;
-  color: white;
-}
+/* BRAND LOGO */
 
-.logo-text span {
-  font-size: 13px;
-  font-weight: normal;
-}
-
-.logo-smile {
-  position: absolute;
-  width: 45px;
-  height: 9px;
-  border-bottom: 3px solid #ff9900;
-  border-radius: 0 0 50% 50%;
-  left: 18px;
-  bottom: 4px;
-}
-
-/* Delivery Location */
-.nav-location {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  min-width: 135px;
-}
-
-.nav-location svg {
-  margin-top: 10px;
-}
-
-.nav-location div,
-.nav-account,
-.nav-orders {
+.boutique-brand {
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  min-width: 145px;
+  transition: transform 0.3s ease;
 }
 
-.nav-small-text {
-  color: #cccccc;
-  font-size: 11px;
+.boutique-brand:hover {
+  transform: translateY(-2px);
 }
 
-.nav-bold-text {
-  color: white;
-  font-size: 13px;
+.brand-name {
+  font-family: Georgia, serif;
+  font-size: 27px;
   font-weight: 700;
+  letter-spacing: -1px;
+  color: #423B38;
   white-space: nowrap;
 }
 
-/* Search Wrapper */
-.nav-search-wrapper {
-  position: relative;
-  flex: 1;
-  min-width: 150px;
+.brand-name span {
+  color: #C98F88;
 }
 
-/* Search */
-.nav-search {
-  display: flex;
-  height: 40px;
-  flex: 1;
-  min-width: 150px;
-  border-radius: 5px;
-  overflow: hidden;
-  border: 3px solid transparent;
+.brand-tagline {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #927C73;
+  margin-top: 2px;
+  white-space: nowrap;
 }
 
-.nav-search:focus-within {
-  border-color: #ff9900;
-}
+/* DESKTOP NAVIGATION */
 
-.search-category {
-  width: 65px;
-  border: none;
-  background-color: #e6e6e6;
-  color: #333;
-  padding: 0 5px;
-  cursor: pointer;
-  outline: none;
-}
-
-.search-input {
-  flex: 1;
-  min-width: 0;
-  padding: 0 12px;
-  border: none;
-  outline: none;
-  font-size: 14px;
-}
-
-.search-button {
-  width: 48px;
-  border: none;
-  background-color: #febd69;
-  color: #131921;
+.boutique-nav-links {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: clamp(10px, 1.5vw, 24px);
+}
+
+.boutique-nav-links button {
+  border: none;
+  background: transparent;
+  color: #574B45;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+  padding: 9px 0;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.3s ease;
 }
 
-.search-button:hover {
-  background-color: #f3a847;
-}
-
-/* Search Suggestions Dropdown */
-.search-suggestions {
+.boutique-nav-links button::after {
+  content: "";
   position: absolute;
-  top: 43px;
   left: 0;
-  width: 100%;
-  background: white;
-  color: #222;
-  z-index: 1000;
-  border-radius: 0 0 6px 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  max-height: 350px;
-  overflow-y: auto;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: #C98F88;
+  transition: width 0.3s ease;
 }
 
-/* Individual Suggestion */
-.suggestion-item {
+.boutique-nav-links button:hover {
+  color: #B77B75;
+}
+
+.boutique-nav-links button:hover::after {
+  width: 100%;
+}
+
+/* RIGHT ACTIONS */
+
+.boutique-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  cursor: pointer;
-  border-bottom: 1px solid #eee;
+  justify-content: flex-end;
+  gap: 13px;
 }
 
-.suggestion-item:hover {
-  background: #f3f3f3;
-}
+/* =========================================
+   SEARCH BAR
+========================================= */
 
-/* Small Product Images */
-.suggestion-item img {
-  width: 45px;
-  height: 45px;
-  object-fit: contain;
+.boutique-search-wrapper {
+  position: relative;
+  width: clamp(175px, 18vw, 260px);
   flex-shrink: 0;
-  border-radius: 4px;
 }
 
-/* Suggestion Details */
+.boutique-search {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #FFFFFF;
+  border: 1px solid #E8DAD2;
+  border-radius: 30px;
+  box-sizing: border-box;
+  color: #927C73;
+  transition: all 0.3s ease;
+}
+
+.boutique-search:focus-within {
+  border-color: #C98F88;
+  box-shadow: 0 0 0 3px rgba(201, 143, 136, 0.13);
+}
+
+.boutique-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #423B38;
+  font-size: 12px;
+}
+
+.boutique-search input::placeholder {
+  color: #AA9A91;
+}
+
+.search-clear {
+  border: none;
+  background: transparent;
+  color: #927C73;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.search-clear:hover {
+  color: #B77B75;
+}
+
+/* =========================================
+   SEARCH SUGGESTIONS
+========================================= */
+
+.boutique-suggestions {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  max-height: 380px;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid #F0E3DC;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(66, 59, 56, 0.13);
+  padding: 7px;
+  z-index: 1100;
+  animation: boutiqueDrop 0.25s ease;
+}
+
+.boutique-suggestions::-webkit-scrollbar {
+  width: 5px;
+}
+
+.boutique-suggestions::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.boutique-suggestions::-webkit-scrollbar-thumb {
+  background: #D8BDB3;
+  border-radius: 10px;
+}
+
+.boutique-suggestion-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.boutique-suggestion-item:hover {
+  background: #FAF1ED;
+}
+
+.boutique-suggestion-item img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #F8F1EA;
+  flex-shrink: 0;
+}
+
 .suggestion-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
+  flex: 1;
 }
 
 .suggestion-name {
-  font-size: 13px;
+  color: #423B38;
+  font-size: 12px;
   font-weight: 600;
-  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .suggestion-category {
-  font-size: 11px;
-  color: #777;
+  color: #A18B81;
+  font-size: 10px;
 }
 
 .suggestion-price {
+  color: #B77B75;
   font-size: 12px;
-  font-weight: bold;
-  color: #b12704;
+  font-weight: 700;
 }
 
 .no-suggestions {
-  padding: 18px;
+  padding: 22px 12px;
+  color: #927C73;
+  font-size: 12px;
   text-align: center;
-  color: #666;
-  font-size: 14px;
+  line-height: 1.6;
 }
 
-/* Language */
-.nav-language {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
+/* =========================================
+   ICON BUTTONS
+========================================= */
 
-.india-flag {
-  font-size: 18px;
-}
-
-.dropdown-arrow {
-  font-size: 9px;
-  color: #cccccc;
-}
-
-/* Account and Orders */
-.nav-account,
-.nav-orders {
-  padding: 7px;
-}
-
-/* Cart */
-.nav-cart {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 5px;
-  padding: 7px;
-}
-
-.cart-count {
-  position: absolute;
-  top: 0;
-  left: 23px;
-  color: #ff9900;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .nav-location,
-  .nav-language {
-    display: none;
-  }
-
-  .amazon-navbar {
-    gap: 8px;
-    padding: 8px 10px;
-  }
-}
-
-@media (max-width: 600px) {
-  .nav-account,
-  .nav-orders {
-    display: none;
-  }
-
-  .logo-text {
-    font-size: 22px;
-  }
-
-  .nav-logo {
-    min-width: 85px;
-  }
-
-  .nav-cart svg {
-    width: 28px;
-  }
-
-  .suggestion-item img {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-/* Dark / Light Theme Toggle */
-
-.theme-toggle-btn {
+.boutique-icon-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #574B45;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 8px 10px;
-  border: 1px solid #8996a3;
-  border-radius: 5px;
-  background: transparent;
-  color: white;
+  gap: 3px;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: 0.2s ease;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
 }
 
-.theme-toggle-btn:hover {
-  border-color: white;
-  background: rgba(255, 255, 255, 0.12);
+.boutique-icon-btn:hover {
+  background: #EEDBD5;
+  color: #A76E68;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   ACCOUNT DROPDOWN
+========================================= */
+
+.boutique-account-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.boutique-account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 210px;
+  background: #FFFFFF;
+  padding: 13px;
+  border: 1px solid #F0E3DC;
+  border-radius: 13px;
+  box-shadow: 0 12px 35px rgba(66, 59, 56, 0.14);
+  animation: boutiqueDrop 0.25s ease;
+  z-index: 1200;
+}
+
+.account-greeting {
+  font-size: 13px;
+  font-weight: 700;
+  color: #423B38;
+  padding: 5px 8px 12px;
+  margin: 0;
+  border-bottom: 1px solid #F2E8E2;
+}
+
+.boutique-account-dropdown button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #574B45;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.boutique-account-dropdown button:hover {
+  background: #FAF1ED;
+  color: #B77B75;
+  padding-left: 13px;
+}
+
+.signup-text {
+  padding: 8px;
+  margin: 0;
+  color: #927C73;
+  font-size: 11px;
+}
+
+.signup-text span {
+  color: #B77B75;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signup-text span:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   SHOPPING BAG
+========================================= */
+
+.boutique-cart-btn {
+  width: 42px;
+  height: 42px;
+  position: relative;
+  border: none;
+  border-radius: 50%;
+  background: #EEDBD5;
+  color: #57413F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.boutique-cart-btn:hover {
+  background: #DDB9B1;
+  transform: translateY(-3px) scale(1.04);
+}
+
+.boutique-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 20px;
+  background: #B77B75;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.boutique-menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #574B45;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.boutique-mobile-menu {
+  display: none;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes boutiqueDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1250px) {
+  .boutique-navbar {
+    gap: 15px;
+    padding: 13px 3%;
+  }
+
+  .boutique-nav-links {
+    gap: 12px;
+  }
+
+  .boutique-nav-links button {
+    font-size: 12px;
+  }
+
+  .boutique-actions {
+    gap: 7px;
+  }
+
+  .boutique-search-wrapper {
+    width: 180px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .boutique-navbar {
+    grid-template-columns: auto 1fr;
+  }
+
+  .boutique-nav-links {
+    display: none;
+  }
+
+  .boutique-actions {
+    justify-self: end;
+  }
+
+  .boutique-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .boutique-mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 12px 5%;
+    box-sizing: border-box;
+    background: #F8F1EA;
+    border-top: 1px solid #E8DAD2;
+    box-shadow: 0 12px 20px rgba(66, 59, 56, 0.08);
+    display: flex;
+    flex-direction: column;
+    animation: boutiqueDrop 0.25s ease;
+  }
+
+  .boutique-mobile-menu button {
+    padding: 13px 8px;
+    border: none;
+    border-bottom: 1px solid #EDE2DC;
+    background: transparent;
+    color: #574B45;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .boutique-mobile-menu button:hover {
+    color: #B77B75;
+    padding-left: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE SEARCH
+========================================= */
+
+@media (max-width: 600px) {
+  .boutique-navbar {
+    min-height: 75px;
+    padding: 11px 4%;
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .brand-tagline {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+
+  .boutique-brand {
+    min-width: 0;
+  }
+
+  .boutique-actions {
+    gap: 5px;
+  }
+
+  .boutique-search-wrapper {
+    width: 36px;
+    transition: width 0.3s ease;
+  }
+
+  .boutique-search {
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .boutique-search input,
+  .boutique-search .search-clear {
+    display: none;
+  }
+
+  .boutique-search-wrapper:focus-within {
+    position: absolute;
+    top: 78px;
+    left: 4%;
+    width: 92%;
+    z-index: 1200;
+  }
+
+  .boutique-search-wrapper:focus-within .boutique-search {
+    width: 100%;
+    padding: 0 12px;
+    justify-content: flex-start;
+    border-radius: 25px;
+    box-shadow: 0 5px 20px rgba(66, 59, 56, 0.12);
+  }
+
+  .boutique-search-wrapper:focus-within .boutique-search input {
+    display: block;
+  }
+
+  .boutique-search-wrapper:focus-within .boutique-search .search-clear {
+    display: flex;
+  }
+
+  .boutique-suggestions {
+    top: 43px;
+    width: 100%;
+    max-height: 320px;
+  }
+
+  .boutique-suggestion-item {
+    padding: 9px;
+  }
+
+  .boutique-suggestion-item img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .boutique-icon-btn {
+    width: 33px;
+    height: 33px;
+  }
+
+  .boutique-cart-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .boutique-account-dropdown {
+    right: -40px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .brand-tagline {
+    font-size: 6px;
+  }
+
+  .boutique-actions {
+    gap: 3px;
+  }
+
+  .boutique-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .boutique-cart-btn {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+.dark-mode .boutique-navbar {
+  background: #252321;
+  color: #F8F1EA;
+  border-bottom-color: #403A36;
+}
+
+.dark-mode .brand-name,
+.dark-mode .boutique-nav-links button,
+.dark-mode .boutique-icon-btn,
+.dark-mode .boutique-menu-btn {
+  color: #F8F1EA;
+}
+
+.dark-mode .brand-tagline {
+  color: #C5A79D;
+}
+
+.dark-mode .boutique-search,
+.dark-mode .boutique-suggestions,
+.dark-mode .boutique-account-dropdown {
+  background: #342F2B;
+  border-color: #50443E;
+}
+
+.dark-mode .boutique-search input,
+.dark-mode .suggestion-name,
+.dark-mode .account-greeting,
+.dark-mode .boutique-account-dropdown button {
+  color: #F8F1EA;
+}
+
+.dark-mode .boutique-search input::placeholder,
+.dark-mode .suggestion-category,
+.dark-mode .signup-text {
+  color: #C5A79D;
+}
+
+.dark-mode .boutique-suggestion-item:hover,
+.dark-mode .boutique-account-dropdown button:hover {
+  background: #443B36;
+}
+
+.dark-mode .boutique-suggestion-item img {
+  background: #443B36;
+}
+
+.dark-mode .boutique-icon-btn:hover {
+  background: #443B36;
+}
+
+.dark-mode .boutique-mobile-menu {
+  background: #252321;
+  border-color: #403A36;
+}
+
+.dark-mode .boutique-mobile-menu button {
+  color: #F8F1EA;
+  border-color: #403A36;
+}
+
+.dark-mode .boutique-cart-btn {
+  background: #59423F;
+  color: #F8F1EA;
+}
+
+.dark-mode .boutique-cart-btn:hover {
+  background: #795A54;
+}
+
+.dark-mode .account-greeting {
+  border-bottom-color: #50443E;
 }

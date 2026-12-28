@@ -1,40 +1,63 @@
 
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./HeroBanner.css";
 
 const banners = [
   {
     id: 1,
-    title: "Big Savings on Electronics",
-    subtitle: "Upgrade your gadgets with exciting deals.",
-    button: "Explore Now",
-    image:
-      "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1600",
+    eyebrow: "CURATED WITH LOVE",
+    title: "Find little things that make life beautiful.",
+    subtitle:
+      "Explore thoughtful picks, everyday essentials and lovely finds made for you.",
+    button: "Explore Collection",
+    link: "/search",
   },
   {
     id: 2,
-    title: "Refresh Your Home",
-    subtitle: "Discover beautiful home decor collections.",
-    button: "Shop Now",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600",
+    eyebrow: "A FRESH NEW LOOK",
+    title: "A little style goes a long way.",
+    subtitle:
+      "Discover beautiful styles and everyday favourites you'll love wearing.",
+    button: "Discover Fashion",
+    link: "/category/fashion",
   },
   {
     id: 3,
-    title: "Fashion Sale Is Here",
-    subtitle: "Find your favourite styles at great prices.",
-    button: "Explore Deals",
-    image:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600",
+    eyebrow: "MAKE YOUR SPACE YOURS",
+    title: "Bring warmth into every corner.",
+    subtitle:
+      "Find lovely home accents and little details that make a house feel like home.",
+    button: "Shop Home Decor",
+    link: "/category/home-kitchen",
+  },
+  {
+    id: 4,
+    eyebrow: "BEAUTY IN EVERY DETAIL",
+    title: "A little care makes a big difference.",
+    subtitle:
+      "Discover beauty essentials and self-care favourites for your everyday routine.",
+    button: "Explore Beauty",
+    link: "/category/beauty",
+  },
+  {
+    id: 5,
+    eyebrow: "THE PERFECT FINISH",
+    title: "Complete your look with something special.",
+    subtitle:
+      "Explore beautiful accessories and little details that express your style.",
+    button: "Explore Accessories",
+    link: "/category/jewellery",
   },
 ];
 
 const HeroBanner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % banners.length);
+      setCurrentIndex((prev) => (prev + 1) % banners.length);
     }, 4000);
 
     return () => clearInterval(timer);
@@ -45,44 +68,96 @@ const HeroBanner = () => {
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + banners.length) % banners.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + banners.length) % banners.length
+    );
   };
+
+  const currentBanner = banners[currentIndex];
 
   return (
     <section className="hero-banner">
-      <img
-        src={banners[currentIndex].image}
-        alt={banners[currentIndex].title}
-        className="hero-banner-image"
-      />
 
+      {/* Background Video */}
+      <video
+        className="hero-banner-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+      >
+        <source
+          src="/videos/hero-banner.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      {/* Overlay */}
       <div className="hero-overlay"></div>
 
-      <button className="hero-arrow hero-prev" onClick={prevSlide}>
-        &#10094;
-      </button>
+      {/* Banner Content */}
+      <div
+        className="hero-banner-content"
+        key={`content-${currentBanner.id}`}
+      >
+        <span className="hero-eyebrow">
+          {currentBanner.eyebrow}
+        </span>
 
-      <div className="hero-banner-content">
-        <h1>{banners[currentIndex].title}</h1>
-        <p>{banners[currentIndex].subtitle}</p>
-        <button className="hero-shop-btn">
-          {banners[currentIndex].button}
+        <h1>{currentBanner.title}</h1>
+
+        <p>{currentBanner.subtitle}</p>
+
+        <button
+          className="hero-shop-btn"
+          onClick={() => navigate(currentBanner.link)}
+        >
+          {currentBanner.button}
+          <span>→</span>
         </button>
       </div>
 
-      <button className="hero-arrow hero-next" onClick={nextSlide}>
-        &#10095;
+      {/* Previous Button */}
+      <button
+        className="hero-arrow hero-prev"
+        onClick={prevSlide}
+        aria-label="Previous slide"
+      >
+        ‹
       </button>
 
+      {/* Next Button */}
+      <button
+        className="hero-arrow hero-next"
+        onClick={nextSlide}
+        aria-label="Next slide"
+      >
+        ›
+      </button>
+
+      {/* Dots */}
       <div className="hero-dots">
         {banners.map((banner, index) => (
           <button
             key={banner.id}
-            className={currentIndex === index ? "hero-dot active" : "hero-dot"}
+            aria-label={`Go to slide ${index + 1}`}
+            className={
+              currentIndex === index
+                ? "hero-dot active"
+                : "hero-dot"
+            }
             onClick={() => setCurrentIndex(index)}
           />
         ))}
       </div>
+
+      {/* Slide Number */}
+      <div className="hero-slide-number">
+        0{currentIndex + 1}
+        <span> / 0{banners.length}</span>
+      </div>
+
     </section>
   );
 };

@@ -1,5 +1,11 @@
+
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 
 import Navbar from "./components/Navbar/Navbar";
 import CategoryNav from "./components/CategoryNav/CategoryNav";
@@ -15,6 +21,7 @@ import Beauty from "./pages/Beauty";
 import Fashion from "./pages/Fashion";
 import Men from "./pages/Men";
 import Women from "./pages/Women";
+import Jewellery from "./pages/Jewellery";
 import HomeDecor from "./pages/HomeDecor";
 import Cleaning from "./pages/Cleaning";
 import Electronics from "./pages/Electronics";
@@ -30,13 +37,39 @@ import OrderSuccess from "./pages/OrderSuccess";
 import SearchResults from "./pages/SearchResults";
 import ShoppingCategory from "./pages/ShoppingCategory";
 
+// Protect routes that require login.
+const ProtectedRoute = ({ children }) => {
+  const location = useLocation();
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    const redirect =
+      location.pathname + location.search;
+
+    return (
+      <Navigate
+        to={`/login?redirect=${encodeURIComponent(redirect)}`}
+        replace
+      />
+    );
+  }
+
+  return children;
+};
+
 function App() {
+  const location = useLocation();
+
+  const hideLayout =
+    location.pathname === "/login" ||
+    location.pathname === "/signup";
+
   return (
     <ThemeProvider>
       <CartProvider>
         <>
-          <Navbar />
-          <CategoryNav />
+          {!hideLayout && <Navbar />}
+          {!hideLayout && <CategoryNav />}
 
           <Routes>
             <Route path="/" element={<Home />} />
@@ -50,33 +83,72 @@ function App() {
             <Route path="/category/men" element={<Men />} />
             <Route path="/category/women" element={<Women />} />
 
+            <Route
+              path="/category/jewellery"
+              element={<Jewellery />}
+            />
+
             <Route path="/category/beauty" element={<Beauty />} />
             <Route path="/category/books" element={<Books />} />
-            <Route path="/category/winter-collection" element={<WinterCollection />} />
+
+            <Route
+              path="/category/winter-collection"
+              element={<WinterCollection />}
+            />
 
             <Route path="/category/under-199" element={<ShoppingCategory />} />
             <Route path="/category/under-399" element={<ShoppingCategory />} />
             <Route path="/category/mega-sale" element={<ShoppingCategory />} />
-            <Route path="/category/jewellery" element={<ShoppingCategory />} />
+
             <Route path="/category/footwear" element={<ShoppingCategory />} />
             <Route path="/category/watches" element={<ShoppingCategory />} />
 
             <Route path="/category/:categoryName" element={<Home />} />
 
-            <Route path="/product-details/:id" element={<ProductDetails />} />
+            <Route
+              path="/product-details/:id"
+              element={<ProductDetails />}
+            />
 
             <Route path="/search" element={<SearchResults />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
+
+            {/* Protected Routes */}
+            <Route
+              path="/cart"
+              element={
+                <ProtectedRoute>
+                  <Cart />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/checkout"
+              element={
+                <ProtectedRoute>
+                  <Checkout />
+                </ProtectedRoute>
+              }
+            />
+
             <Route path="/order-success" element={<OrderSuccess />} />
+
             <Route path="/my-orders" element={<MyOrders />} />
 
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
-            <Route path="/profile" element={<Profile />} />
+
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
           </Routes>
 
-          <Footer />
+          {!hideLayout && <Footer />}
         </>
       </CartProvider>
     </ThemeProvider>

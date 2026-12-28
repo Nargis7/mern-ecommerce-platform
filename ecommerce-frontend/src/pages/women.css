@@ -1,0 +1,129 @@
+
+/* =====================================
+   WOMEN FULL BACKGROUND VIDEO HERO
+===================================== */
+
+.women-page .women-hero {
+  width: 100%;
+  height: 480px;
+  min-height: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #40362f;
+}
+
+/* BACKGROUND VIDEO */
+
+.women-page .women-hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: 0;
+}
+
+/* VIDEO OVERLAY */
+
+.women-page .women-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(35, 27, 25, 0.75) 0%,
+    rgba(35, 27, 25, 0.48) 45%,
+    rgba(35, 27, 25, 0.12) 100%
+  );
+}
+
+/* HERO TEXT */
+
+.women-page .fashion-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 55%;
+  max-width: 650px;
+  padding: 50px 0 50px 7%;
+  color: #fff;
+}
+
+.women-page .fashion-hero-content .fashion-eyebrow {
+  display: block;
+  color: #f1d5ce;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.women-page .fashion-hero-content h1 {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 4.2vw, 58px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.women-page .fashion-hero-content p {
+  max-width: 430px;
+  color: #f5eee7;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.women-page .fashion-hero-caption {
+  display: inline-block;
+  color: #f1d5ce;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .women-page .women-hero {
+    height: 420px;
+    min-height: 420px;
+  }
+
+  .women-page .fashion-hero-content {
+    width: 70%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .women-page .women-hero {
+    height: 390px;
+    min-height: 390px;
+  }
+
+  .women-page .women-hero-video {
+    object-position: center;
+  }
+
+  .women-page .women-hero-overlay {
+    background: rgba(35, 27, 25, 0.52);
+  }
+
+  .women-page .fashion-hero-content {
+    width: 100%;
+    padding: 35px 7%;
+  }
+
+  .women-page .fashion-hero-content h1 {
+    font-size: 39px;
+  }
+
+  .women-page .fashion-hero-content p {
+    font-size: 13px;
+    max-width: 330px;
+  }
+}

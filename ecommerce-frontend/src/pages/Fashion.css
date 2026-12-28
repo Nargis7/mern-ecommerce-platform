@@ -1,98 +1,679 @@
 
+/* =====================================
+   FASHION PAGES - COMMON THEME
+===================================== */
+
 .fashion-page {
-  padding: 30px 40px;
-  background-color: #eaeded;
-  min-height: 100vh;
+  width: 100%;
+  background: #faf7f3;
+  color: #493b32;
+  min-height: 70vh;
+  font-family: inherit;
 }
 
-.fashion-heading {
-  margin-bottom: 30px;
+/* =====================================
+   FASHION VIDEO HERO
+===================================== */
+
+.fashion-page .fashion-heading {
+  width: 100%;
+  height: 480px;
+  min-height: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 50px 7%;
+  margin: 0;
+  text-align: left;
+  background: #40362f;
 }
 
-.fashion-heading h1 {
-  font-size: 30px;
-  color: #111;
-  margin-bottom: 10px;
+/* BACKGROUND VIDEO */
+
+.fashion-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: 0;
 }
 
-.fashion-heading p {
-  font-size: 16px;
-  color: #565959;
+/* VIDEO OVERLAY */
+
+.fashion-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(35, 27, 25, 0.78) 0%,
+    rgba(35, 27, 25, 0.50) 48%,
+    rgba(35, 27, 25, 0.12) 100%
+  );
+}
+
+/* HERO CONTENT */
+
+.fashion-page .fashion-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 60%;
+  max-width: 650px;
+  padding: 40px 0;
+  color: #fffaf5;
+}
+
+.fashion-hero-content .fashion-eyebrow {
+  display: block;
+  color: #e5c2b5;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+.fashion-hero-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 0 0 22px;
+  color: #fffaf5;
+}
+
+.fashion-hero-content p {
+  max-width: 430px;
+  color: #f0e8e1;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 28px;
+}
+
+/* EXPLORE BUTTON */
+
+.fashion-explore-btn {
+  padding: 14px 28px;
+  background: #faf7f3;
+  color: #493b32;
+  border: 1px solid #faf7f3;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.fashion-explore-btn:hover {
+  background: #b77d79;
+  border-color: #b77d79;
+  color: white;
+}
+
+.fashion-hero-caption {
+  display: block;
+  margin-top: 32px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #e5c2b5;
+}
+
+/* =====================================
+   EYEBROW
+===================================== */
+
+.fashion-eyebrow {
+  display: inline-block;
+  color: #a77b70;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+/* =====================================
+   MEN / WOMEN HERO COMMON
+===================================== */
+
+.fashion-hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  min-height: 530px;
+  background: #eee5dc;
+  align-items: center;
+}
+
+.fashion-hero-content {
+  padding: 65px 10%;
+}
+
+.fashion-hero-image {
+  height: 530px;
+  overflow: hidden;
+}
+
+.fashion-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  object-position: center;
+}
+
+/* MEN HERO */
+
+.men-hero {
+  background: #eee5dc;
+}
+
+.men-hero .fashion-hero-image {
+  background: #d8c9ba;
+}
+
+/* WOMEN HERO */
+
+.women-hero {
+  background: #f1e5df;
+}
+
+.women-hero .fashion-hero-image {
+  background: #e5d3ca;
+}
+
+.women-hero .fashion-eyebrow,
+.women-hero .fashion-hero-caption {
+  color: #b17b78;
+}
+
+/* =====================================
+   COLLECTION HEADING
+===================================== */
+
+.fashion-collection-heading {
+  text-align: center;
+  padding: 75px 20px 45px;
+}
+
+.fashion-collection-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 400;
+  margin: 15px 0;
+  color: #493b32;
+}
+
+.fashion-collection-heading p {
+  color: #81736a;
+  font-size: 13px;
+}
+
+.fashion-heading-line {
+  width: 50px;
+  height: 1px;
+  background: #a77b70;
+  margin: 25px auto 0;
+}
+
+/* =====================================
+   FASHION PRODUCTS SECTION
+===================================== */
+
+.fashion-products-section {
+  padding: 15px 6% 85px;
+}
+
+.fashion-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #e4d9cf;
+  padding-bottom: 18px;
+}
+
+.fashion-results-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #493b32;
+  margin: 8px 0 0;
+}
+
+.fashion-results-heading span {
+  font-size: 11px;
+  color: #81736a;
+}
+
+/* =====================================
+   PRODUCT GRID
+===================================== */
+
+.fashion-product-section {
+  padding: 15px 6% 85px;
 }
 
 .fashion-product-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 22px;
 }
 
 .fashion-product-card {
-  background-color: white;
-  padding: 15px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+  min-width: 0;
+  transition: transform 0.3s ease;
 }
 
 .fashion-product-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
-.fashion-product-card img {
+.fashion-product-image {
+  height: 310px;
+  overflow: hidden;
+  position: relative;
+  background: #eee5dc;
+  cursor: pointer;
+}
+
+.fashion-product-image img {
   width: 100%;
-  height: 230px;
+  height: 100%;
+  display: block;
   object-fit: cover;
-  border-radius: 4px;
-  background-color: #fff;
+  transition: transform 0.6s ease;
+}
+
+.fashion-product-card:hover .fashion-product-image img {
+  transform: scale(1.05);
+}
+
+.fashion-image-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(250, 247, 243, 0.9);
+  padding: 7px 10px;
+  color: #76665b;
+  font-size: 8px;
+  letter-spacing: 1.5px;
 }
 
 .fashion-product-info {
-  padding-top: 15px;
+  padding: 18px 15px 20px;
+}
+
+.fashion-product-category {
+  color: #a77b70;
+  font-size: 8px;
+  letter-spacing: 1.5px;
 }
 
 .fashion-product-info h3 {
-  font-size: 17px;
-  color: #0f1111;
-  margin-bottom: 10px;
+  color: #493b32;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin: 10px 0;
+  cursor: pointer;
 }
 
 .fashion-price {
-  font-size: 20px;
-  font-weight: bold;
-  color: #b12704;
-  margin-bottom: 15px;
-}
-
-.fashion-product-info button {
-  width: 100%;
-  padding: 10px;
-  background-color: #ffd814;
-  border: none;
-  border-radius: 20px;
+  color: #493b32;
   font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.fashion-cart-button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #a77b70;
+  background: transparent;
+  color: #805e54;
+  font-size: 10px;
+  letter-spacing: 1.5px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: all 0.3s ease;
 }
 
-.fashion-product-info button:hover {
-  background-color: #f7ca00;
+.fashion-cart-button:hover {
+  background: #a77b70;
+  color: white;
 }
 
-/* Tablet */
-@media (max-width: 900px) {
+/* =====================================
+   STATUS MESSAGES
+===================================== */
+
+.fashion-status,
+.fashion-message {
+  text-align: center;
+  padding: 50px 20px;
+  color: #81736a;
+}
+
+.fashion-error {
+  color: #a34f4f;
+}
+
+/* =====================================
+   BOTTOM EDITORIAL
+===================================== */
+
+.fashion-bottom-note {
+  background: #eee5dc;
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.fashion-bottom-note h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 4.5vw, 55px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #493b32;
+  margin: 22px 0;
+}
+
+.fashion-bottom-note p {
+  color: #a77b70;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   MEN FULL BACKGROUND VIDEO HERO
+===================================== */
+
+.men-page .men-hero {
+  width: 100%;
+  height: 480px;
+  min-height: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #40362f;
+}
+
+.men-page .men-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: 0;
+}
+
+.men-page .men-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(35, 27, 25, 0.75) 0%,
+    rgba(35, 27, 25, 0.48) 45%,
+    rgba(35, 27, 25, 0.12) 100%
+  );
+}
+
+.men-page .fashion-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 55%;
+  max-width: 650px;
+  padding: 50px 0 50px 7%;
+  color: #fff;
+}
+
+.men-page .fashion-hero-content .fashion-eyebrow {
+  display: block;
+  color: #f1d5ce;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.men-page .fashion-hero-content h1 {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 4.2vw, 58px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.men-page .fashion-hero-content p {
+  max-width: 430px;
+  color: #f5eee7;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.men-page .fashion-hero-caption {
+  display: inline-block;
+  color: #f1d5ce;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode .fashion-page {
+  background: #211d1a;
+  color: #f5eee7;
+}
+
+body.dark-mode .fashion-heading,
+body.dark-mode .fashion-hero,
+body.dark-mode .fashion-bottom-note {
+  background: #29231f;
+}
+
+body.dark-mode .fashion-page .fashion-heading {
+  background: #302722;
+}
+
+body.dark-mode .fashion-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(25, 20, 18, 0.82),
+    rgba(25, 20, 18, 0.5),
+    rgba(25, 20, 18, 0.12)
+  );
+}
+
+body.dark-mode .women-hero {
+  background: #302421;
+}
+
+body.dark-mode .fashion-heading h1,
+body.dark-mode .fashion-hero-content h1,
+body.dark-mode .fashion-collection-heading h2,
+body.dark-mode .fashion-product-info h3,
+body.dark-mode .fashion-price,
+body.dark-mode .fashion-bottom-note h2,
+body.dark-mode .fashion-results-heading h2 {
+  color: #f5eee7;
+}
+
+body.dark-mode .fashion-heading p,
+body.dark-mode .fashion-hero-content p,
+body.dark-mode .fashion-collection-heading p,
+body.dark-mode .fashion-results-heading span {
+  color: #c5b6aa;
+}
+
+body.dark-mode .fashion-product-card {
+  background: #302923;
+}
+
+body.dark-mode .fashion-results-heading {
+  border-color: #51443b;
+}
+
+body.dark-mode .fashion-cart-button {
+  color: #e0b9a8;
+  border-color: #a77b70;
+}
+
+body.dark-mode .fashion-cart-button:hover {
+  background: #a77b70;
+  color: white;
+}
+
+body.dark-mode .fashion-status,
+body.dark-mode .fashion-message {
+  color: #c5b6aa;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
   .fashion-product-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fashion-product-image {
+    height: 280px;
   }
 }
 
-/* Mobile */
-@media (max-width: 500px) {
-  .fashion-product-grid {
+@media (max-width: 992px) {
+  .men-page .men-hero {
+    height: 420px;
+    min-height: 420px;
+  }
+
+  .men-page .fashion-hero-content {
+    width: 70%;
+  }
+}
+
+@media (max-width: 750px) {
+  .fashion-page .fashion-heading {
+    height: 420px;
+    min-height: 420px;
+    padding: 40px 6%;
+  }
+
+  .fashion-page .fashion-hero-content {
+    width: 75%;
+  }
+
+  .fashion-hero-content h1 {
+    font-size: 43px;
+  }
+
+  .fashion-hero-content p {
+    font-size: 13px;
+  }
+
+  .fashion-hero {
     grid-template-columns: 1fr;
   }
 
-  .fashion-page {
-    padding: 20px 15px;
+  .fashion-hero-content {
+    padding: 55px 8%;
+  }
+
+  .fashion-hero-image {
+    height: 450px;
+  }
+
+  .fashion-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+  }
+
+  .fashion-product-image {
+    height: 260px;
+  }
+
+  .fashion-product-section,
+  .fashion-products-section {
+    padding: 10px 4% 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .men-page .men-hero {
+    height: 390px;
+    min-height: 390px;
+  }
+
+  .men-page .men-hero-video {
+    object-position: center;
+  }
+
+  .men-page .men-hero-overlay {
+    background: rgba(35, 27, 25, 0.52);
+  }
+
+  .men-page .fashion-hero-content {
+    width: 100%;
+    padding: 35px 7%;
+  }
+
+  .men-page .fashion-hero-content h1 {
+    font-size: 39px;
+  }
+
+  .men-page .fashion-hero-content p {
+    font-size: 13px;
+    max-width: 330px;
+  }
+}
+
+@media (max-width: 450px) {
+  .fashion-page .fashion-heading {
+    height: 390px;
+    min-height: 390px;
+    padding: 30px 22px;
+  }
+
+  .fashion-page .fashion-hero-content {
+    width: 100%;
+  }
+
+  .fashion-hero-content h1 {
+    font-size: 37px;
+  }
+
+  .fashion-hero-content p {
+    max-width: 320px;
+    font-size: 12px;
+  }
+
+  .fashion-product-image {
+    height: 210px;
+  }
+
+  .fashion-product-info {
+    padding: 13px 10px;
+  }
+
+  .fashion-product-info h3 {
+    font-size: 16px;
+  }
+
+  .fashion-cart-button {
+    font-size: 9px;
+    padding: 10px 5px;
+  }
+
+  .fashion-hero-image {
+    height: 360px;
+  }
+
+  .fashion-results-heading h2 {
+    font-size: 21px;
   }
 }

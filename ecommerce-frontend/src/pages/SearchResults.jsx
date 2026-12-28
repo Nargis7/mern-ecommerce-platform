@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
@@ -9,8 +10,18 @@ const SearchResults = () => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
 
-  const searchText = location.state?.searchText || "";
-  const category = location.state?.category || "All";
+  // URL query and previous navigation state both supported
+  const urlParams = new URLSearchParams(location.search);
+
+  const searchText =
+    urlParams.get("search") ||
+    location.state?.searchText ||
+    "";
+
+  const category =
+    urlParams.get("category") ||
+    location.state?.category ||
+    "All";
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,7 +34,7 @@ const SearchResults = () => {
         setError("");
 
         const params = {
-          search: searchText,
+          search: searchText.trim(),
           limit: 100,
         };
 
@@ -36,7 +47,9 @@ const SearchResults = () => {
         setProducts(response.data.products || []);
       } catch (err) {
         console.error("Search error:", err);
-        setError("Products load nahi ho paaye. Please try again.");
+        setError(
+          "Products load nahi ho paaye. Please try again."
+        );
       } finally {
         setLoading(false);
       }
@@ -45,7 +58,7 @@ const SearchResults = () => {
     fetchSearchResults();
   }, [searchText, category]);
 
-  // Open product details using MongoDB ID
+  // Open selected product details
   const handleProductClick = (product) => {
     navigate(`/product-details/${product._id}`);
   };
@@ -55,7 +68,7 @@ const SearchResults = () => {
     addToCart({
       id: product._id,
       name: product.title,
-      price: `₹${product.price.toLocaleString("en-IN")}`,
+      price: `₹${Number(product.price).toLocaleString("en-IN")}`,
       image: product.image,
       category: product.category,
     });
@@ -64,21 +77,50 @@ const SearchResults = () => {
   return (
     <div className="search-results-page">
 
+      {/* SEARCH HEADING */}
+
       <div className="search-results-heading">
+        <span className="search-eyebrow">
+          THE BOUTIQUE COLLECTION
+        </span>
+
         <h2>Search Results</h2>
 
         <p>
-          Results for: <strong>{searchText}</strong>
+          Results for:{" "}
+          <strong>
+            {searchText || "All Products"}
+          </strong>
         </p>
 
         {!loading && !error && (
-          <p>{products.length} products found</p>
+          <p className="search-count">
+            {products.length} products found
+          </p>
         )}
       </div>
 
-      {loading && <p>Searching products...</p>}
+      {/* LOADING */}
 
-      {error && <p>{error}</p>}
+      {loading && (
+        <div className="search-message">
+          <p>Finding something beautiful for you...</p>
+        </div>
+      )}
+
+      {/* ERROR */}
+
+      {error && (
+        <div className="search-message search-error">
+          <p>{error}</p>
+
+          <button onClick={() => window.location.reload()}>
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {/* PRODUCTS */}
 
       {!loading && !error && products.length > 0 && (
         <div className="search-results-grid">
@@ -88,57 +130,90 @@ const SearchResults = () => {
               className="search-product-card"
               key={product._id}
             >
-              <img
-                src={product.image}
-                alt={product.title}
+              <div
+                className="search-product-image"
                 onClick={() => handleProductClick(product)}
-                style={{ cursor: "pointer" }}
-              />
-
-              <h3
-                onClick={() => handleProductClick(product)}
-                style={{ cursor: "pointer" }}
               >
-                {product.title}
-              </h3>
+                <img
+                  src={product.image}
+                  alt={product.title}
+                />
 
-              <p className="search-product-category">
-                {product.category}
-              </p>
+                <span className="search-view-label">
+                  VIEW PRODUCT
+                </span>
+              </div>
 
-              <p className="search-product-price">
-                ₹{product.price.toLocaleString("en-IN")}
-              </p>
+              <div className="search-product-info">
 
-              {product.originalPrice > product.price && (
-                <p>
-                  <del>
-                    ₹{product.originalPrice.toLocaleString("en-IN")}
-                  </del>
+                <p className="search-product-category">
+                  {product.category}
                 </p>
-              )}
 
-              <button onClick={() => handleAddToCart(product)}>
-                Add to Cart
-              </button>
+                <h3
+                  onClick={() => handleProductClick(product)}
+                >
+                  {product.title}
+                </h3>
 
-              <button onClick={() => handleProductClick(product)}>
-                View Details
-              </button>
+                <div className="search-price-row">
+                  <span className="search-product-price">
+                    ₹
+                    {Number(product.price).toLocaleString("en-IN")}
+                  </span>
+
+                  {Number(product.originalPrice) >
+                    Number(product.price) && (
+                    <del>
+                      ₹
+                      {Number(
+                        product.originalPrice
+                      ).toLocaleString("en-IN")}
+                    </del>
+                  )}
+                </div>
+
+                <button
+                  className="search-add-btn"
+                  onClick={() => handleAddToCart(product)}
+                >
+                  Add to Cart
+                </button>
+
+                <button
+                  className="search-details-btn"
+                  onClick={() => handleProductClick(product)}
+                >
+                  View Details
+                </button>
+
+              </div>
             </div>
           ))}
 
         </div>
       )}
 
+      {/* NO PRODUCTS */}
+
       {!loading && !error && products.length === 0 && (
         <div className="no-search-results">
+
+          <div className="no-search-icon">
+            <span>⌕</span>
+          </div>
+
           <h3>No products found!</h3>
-          <p>Try searching with a different product name.</p>
+
+          <p>
+            We couldn't find anything matching "{searchText}".
+            Try another product name.
+          </p>
 
           <button onClick={() => navigate("/")}>
             Continue Shopping
           </button>
+
         </div>
       )}
 

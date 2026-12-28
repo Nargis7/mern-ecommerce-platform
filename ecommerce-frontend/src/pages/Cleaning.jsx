@@ -1,8 +1,10 @@
+
 import React, { useEffect, useState } from "react";
 import "./Cleaning.css";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import API from "../api/axios";
+import ProductCard from "../components/ProductCard/ProductCard";
 
 const Cleaning = () => {
   const { addToCart } = useCart();
@@ -15,10 +17,15 @@ const Cleaning = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await API.get("/products?category=Cleaning&limit=20");
+        const response = await API.get(
+          "/products?category=Cleaning&limit=20"
+        );
+
         setProducts(response.data.products || []);
       } catch (error) {
-        setError("Unable to load cleaning products. Please try again.");
+        setError(
+          "Unable to load cleaning products. Please try again."
+        );
         console.error(error);
       } finally {
         setLoading(false);
@@ -29,65 +36,72 @@ const Cleaning = () => {
   }, []);
 
   const handleAddToCart = (product) => {
-    addToCart({
-      id: product._id,
-      name: product.title,
-      price: `₹${product.price.toLocaleString("en-IN")}`,
-      image: product.image,
-      category: product.category,
-    });
+    addToCart(product);
   };
 
   const handleProductClick = (product) => {
     navigate(`/product-details/${product._id}`);
   };
 
-  if (loading) return <h2>Loading products...</h2>;
-  if (error) return <h2>{error}</h2>;
+  const handleBuyNow = (product) => {
+    addToCart(product);
+    navigate("/cart");
+  };
 
   return (
-    <div className="cleaning-page">
-      <div className="cleaning-heading">
+    <main className="cleaning-page">
+
+      <section className="cleaning-heading">
+        <span className="cleaning-eyebrow">
+          A FRESHER, HAPPIER HOME
+        </span>
+
         <h1>Cleaning Essentials</h1>
+
         <p>
-          Keep your home fresh, clean and hygienic with our everyday cleaning products.
+          Thoughtful everyday essentials to keep your home
+          fresh, clean and beautifully cared for.
         </p>
-      </div>
+      </section>
 
-      <div className="cleaning-product-grid">
-        {products.length === 0 ? (
-          <p>No cleaning products found.</p>
-        ) : (
-          products.map((product) => (
-            <div className="cleaning-product-card" key={product._id}>
-              <img
-                src={product.image}
-                alt={product.title}
-                onClick={() => handleProductClick(product)}
-                style={{ cursor: "pointer" }}
-              />
+      {loading && (
+        <p className="cleaning-message">Loading products...</p>
+      )}
 
-              <div className="cleaning-product-info">
-                <h3
-                  onClick={() => handleProductClick(product)}
-                  style={{ cursor: "pointer" }}
-                >
-                  {product.title}
-                </h3>
+      {error && (
+        <p className="cleaning-message cleaning-error">{error}</p>
+      )}
 
-                <p className="cleaning-price">
-                  ₹{product.price.toLocaleString("en-IN")}
-                </p>
+      {!loading && !error && (
+        <section className="cleaning-products-section">
 
-                <button onClick={() => handleAddToCart(product)}>
-                  Add to Cart
-                </button>
-              </div>
+          <div className="cleaning-results-heading">
+            <h2>Our Collection</h2>
+            <span>{products.length} Products</span>
+          </div>
+
+          {products.length === 0 ? (
+            <p className="cleaning-message">
+              No cleaning products found.
+            </p>
+          ) : (
+            <div className="cleaning-product-grid">
+              {products.map((product) => (
+                <ProductCard
+                  key={product._id}
+                  product={product}
+                  onProductClick={handleProductClick}
+                  onAddToCart={handleAddToCart}
+                  onBuyNow={handleBuyNow}
+                />
+              ))}
             </div>
-          ))
-        )}
-      </div>
-    </div>
+          )}
+
+        </section>
+      )}
+
+    </main>
   );
 };
 

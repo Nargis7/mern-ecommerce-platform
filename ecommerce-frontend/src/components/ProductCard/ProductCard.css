@@ -1,0 +1,353 @@
+/* DEFAULT PRODUCT CARD - CATEGORY PAGES */
+
+.boutique-product-card {
+  background: #fffdfb;
+  border: 1px solid #eee5df;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.boutique-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(91, 65, 52, 0.12);
+}
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: #f7f1ec;
+  overflow: hidden;
+}
+
+.product-image-button {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.boutique-product-card:hover .product-image {
+  transform: scale(1.06);
+}
+
+.product-discount {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  z-index: 3;
+  background: #bd827f;
+  color: white;
+  padding: 7px 11px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.product-card-info {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-category {
+  color: #b8877d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.product-title {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  color: #40362f;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  min-height: 50px;
+}
+
+.product-title:hover {
+  color: #bd827f;
+}
+
+.product-price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 13px 0 18px;
+}
+
+.product-current-price {
+  color: #40362f;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.product-original-price {
+  color: #a99b91;
+  font-size: 13px;
+  text-decoration: line-through;
+}
+
+.product-card-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: auto;
+}
+
+.product-add-btn,
+.product-buy-btn {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.product-add-btn {
+  background: #bd827f;
+  color: white;
+  border: 1px solid #bd827f;
+}
+
+.product-add-btn:hover {
+  background: #a96e6b;
+  border-color: #a96e6b;
+}
+
+.product-buy-btn {
+  background: transparent;
+  color: #51443c;
+  border: 1px solid #d9c9bd;
+}
+
+.product-buy-btn:hover {
+  background: #f1e5dd;
+  border-color: #bd827f;
+}
+
+/* HOMEPAGE: DIFFERENT CARD DESIGNS */
+
+.home-products-grid .boutique-product-card {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.home-products-grid .boutique-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: none;
+}
+
+/* CARD 1 - TIMELESS ARCH */
+
+.home-products-grid .home-card-1 .product-image-wrapper {
+  height: 370px;
+  border-radius: 180px 180px 5px 5px;
+  background: #e9dcd0;
+}
+
+.home-card-1 .product-image-button::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgba(45, 32, 25, 0.55)
+  );
+}
+
+.timeless-image-text {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  bottom: 25px;
+  color: #fffaf5;
+  font-family: Georgia, serif;
+  font-size: 39px;
+  font-style: italic;
+  text-align: left;
+}
+
+.timeless-image-text small {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 2px;
+  margin-top: 7px;
+}
+
+/* CARD 2 - SOFT CURVES */
+
+.home-products-grid .home-card-2 .product-image-wrapper {
+  height: 300px;
+  border-radius: 45% 45% 12px 12px;
+  background: #eee2d8;
+}
+
+/* CARD 3 - EDITORIAL SQUARE */
+
+.home-products-grid .home-card-3 .product-image-wrapper {
+  height: 340px;
+  border-radius: 5px 70px 5px 70px;
+  background: #e8e0d8;
+}
+
+/* CARD 4 - MODERN ROUNDED */
+
+.home-products-grid .home-card-4 .product-image-wrapper {
+  height: 300px;
+  border-radius: 90px 8px 90px 8px;
+  background: #eaded5;
+}
+
+/* Homepage product information */
+
+.home-products-grid .product-card-info {
+  padding: 18px 5px;
+}
+
+.home-products-grid .product-title {
+  min-height: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .product-image-wrapper {
+    height: 230px;
+  }
+
+  .product-card-info {
+    padding: 15px 12px;
+  }
+
+  .product-title {
+    font-size: 15px;
+  }
+
+  .home-products-grid .home-card-1 .product-image-wrapper {
+    height: 310px;
+  }
+
+  .home-products-grid .home-card-2 .product-image-wrapper,
+  .home-products-grid .home-card-4 .product-image-wrapper {
+    height: 260px;
+  }
+
+  .home-products-grid .home-card-3 .product-image-wrapper {
+    height: 290px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .product-image-wrapper {
+    height: 190px;
+  }
+
+  .product-card-info {
+    padding: 13px 11px;
+  }
+
+  .product-current-price {
+    font-size: 16px;
+  }
+
+  .product-title {
+    font-size: 14px;
+    min-height: 45px;
+  }
+
+  .product-card-buttons {
+    gap: 7px;
+  }
+
+  .product-add-btn,
+  .product-buy-btn {
+    padding: 10px 7px;
+    font-size: 11px;
+  }
+
+  .home-products-grid .home-card-1 .product-image-wrapper {
+    height: 260px;
+  }
+
+  .home-products-grid .home-card-2 .product-image-wrapper,
+  .home-products-grid .home-card-4 .product-image-wrapper {
+    height: 220px;
+  }
+
+  .home-products-grid .home-card-3 .product-image-wrapper {
+    height: 240px;
+  }
+
+  .timeless-image-text {
+    font-size: 31px;
+  }
+}
+
+/* DARK MODE */
+
+body.dark-mode .boutique-product-card {
+  background: #302923;
+  border-color: #493c32;
+}
+
+body.dark-mode .product-title,
+body.dark-mode .product-current-price {
+  color: #f5eee7;
+}
+
+body.dark-mode .product-original-price {
+  color: #b5a69a;
+}
+
+body.dark-mode .product-buy-btn {
+  color: #f5eee7;
+  border-color: #756256;
+}
+
+body.dark-mode .product-buy-btn:hover {
+  background: #493c32;
+}
+
+body.dark-mode .home-products-grid .boutique-product-card {
+  background: transparent;
+  border: none;
+}

@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
@@ -5,7 +6,13 @@ import API from "../api/axios";
 import "./Checkout.css";
 
 const Checkout = () => {
-  const { cartItems, updateQuantity, removeFromCart, clearCart } = useCart();
+  const {
+    cartItems,
+    updateQuantity,
+    removeFromCart,
+    clearCartLocal,
+  } = useCart();
+
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -21,13 +28,18 @@ const Checkout = () => {
   const [paymentMethod, setPaymentMethod] = useState("COD");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [updatingCart, setUpdatingCart] = useState(false);
 
   const totalPrice = cartItems.reduce((total, item) => {
-    const price = Number(item.price.replace(/[₹,]/g, ""));
+    const price =
+      Number(String(item.price).replace(/[₹,]/g, "")) || 0;
+
     return total + price * item.quantity;
   }, 0);
 
-  const deliveryCharge = totalPrice > 999 || totalPrice === 0 ? 0 : 50;
+  const deliveryCharge =
+    totalPrice > 999 || totalPrice === 0 ? 0 : 50;
+
   const grandTotal = totalPrice + deliveryCharge;
 
   const handleChange = (e) => {
@@ -37,8 +49,55 @@ const Checkout = () => {
     });
   };
 
+  // Update cart quantity safely.
+  const handleQuantityChange = async (item, quantity) => {
+    if (quantity < 1 || updatingCart) return;
+
+    try {
+      setUpdatingCart(true);
+      setError("");
+
+      await updateQuantity(
+        item.id,
+        item.category,
+        quantity
+      );
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Unable to update product quantity."
+      );
+    } finally {
+      setUpdatingCart(false);
+    }
+  };
+
+  // Remove product safely.
+  const handleRemove = async (item) => {
+    if (updatingCart) return;
+
+    try {
+      setUpdatingCart(true);
+      setError("");
+
+      await removeFromCart(item.id, item.category);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Unable to remove product."
+      );
+    } finally {
+      setUpdatingCart(false);
+    }
+  };
+
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
+
+    if (!localStorage.getItem("token")) {
+      navigate("/login?redirect=%2Fcheckout");
+      return;
+    }
 
     if (cartItems.length === 0) {
       setError("Your cart is empty!");
@@ -62,10 +121,10 @@ const Checkout = () => {
         paymentMethod,
       });
 
-      // Backend order create karne ke baad cart empty karta hai.
-      await clearCart();
+      // Backend order controller already clears MongoDB cart.
+      // Only clear frontend state here.
+      clearCartLocal();
 
-      // Order details temporarily success page ke liye save.
       localStorage.setItem(
         "latestOrder",
         JSON.stringify(response.data.order)
@@ -88,25 +147,44 @@ const Checkout = () => {
   };
 
   return (
-    <div className="checkout-page">
-      <h1>Checkout</h1>
+    <main className="checkout-page">
+
+      <section className="checkout-heading">
+        <span className="checkout-eyebrow">ALMOST YOURS</span>
+        <h1>Complete Your Order</h1>
+        <p>Just a few details before your lovely finds reach you.</p>
+      </section>
 
       {cartItems.length === 0 ? (
         <div className="checkout-empty">
-          <h2>Your cart is empty!</h2>
-          <p>Please add some products before checkout.</p>
-          <button onClick={() => navigate("/")}>
+          <div className="checkout-empty-icon">♡</div>
+          <h2>Your shopping bag is empty</h2>
+          <p>Add something lovely before proceeding to checkout.</p>
+
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+          >
             Continue Shopping
           </button>
         </div>
       ) : (
         <div className="checkout-container">
-          <form className="checkout-form" onSubmit={handlePlaceOrder}>
-            <section className="checkout-section">
-              <h2>1. Delivery Address</h2>
 
-              <label>Full Name</label>
+          <form
+            className="checkout-form"
+            onSubmit={handlePlaceOrder}
+          >
+            <section className="checkout-section">
+              <span className="checkout-step">01</span>
+              <h2>Delivery Address</h2>
+              <p className="checkout-section-description">
+                Where should we deliver your order?
+              </p>
+
+              <label htmlFor="name">Full Name</label>
               <input
+                id="name"
                 type="text"
                 name="name"
                 placeholder="Enter your full name"
@@ -115,19 +193,22 @@ const Checkout = () => {
                 required
               />
 
-              <label>Mobile Number</label>
+              <label htmlFor="phone">Mobile Number</label>
               <input
+                id="phone"
                 type="tel"
                 name="phone"
                 placeholder="Enter 10-digit mobile number"
                 pattern="[0-9]{10}"
+                maxLength={10}
                 value={formData.phone}
                 onChange={handleChange}
                 required
               />
 
-              <label>Email Address</label>
+              <label htmlFor="email">Email Address</label>
               <input
+                id="email"
                 type="email"
                 name="email"
                 placeholder="Enter your email"
@@ -136,8 +217,9 @@ const Checkout = () => {
                 required
               />
 
-              <label>Full Address</label>
+              <label htmlFor="address">Full Address</label>
               <textarea
+                id="address"
                 name="address"
                 placeholder="House number, street, area"
                 value={formData.address}
@@ -147,8 +229,9 @@ const Checkout = () => {
 
               <div className="checkout-input-row">
                 <div>
-                  <label>City</label>
+                  <label htmlFor="city">City</label>
                   <input
+                    id="city"
                     type="text"
                     name="city"
                     placeholder="City"
@@ -159,8 +242,9 @@ const Checkout = () => {
                 </div>
 
                 <div>
-                  <label>State</label>
+                  <label htmlFor="state">State</label>
                   <input
+                    id="state"
                     type="text"
                     name="state"
                     placeholder="State"
@@ -171,20 +255,26 @@ const Checkout = () => {
                 </div>
               </div>
 
-              <label>PIN Code</label>
+              <label htmlFor="pincode">PIN Code</label>
               <input
+                id="pincode"
                 type="text"
                 name="pincode"
-                placeholder="6-digit PIN code"
+                placeholder="Enter 6-digit PIN code"
                 pattern="[0-9]{6}"
+                maxLength={6}
                 value={formData.pincode}
                 onChange={handleChange}
                 required
               />
             </section>
 
-            <section className="checkout-section">
-              <h2>2. Payment Method</h2>
+            <section className="checkout-section payment-section">
+              <span className="checkout-step">02</span>
+              <h2>Payment Method</h2>
+              <p className="checkout-section-description">
+                Choose how you would like to pay.
+              </p>
 
               <label className="payment-option">
                 <input
@@ -192,9 +282,15 @@ const Checkout = () => {
                   name="payment"
                   value="COD"
                   checked={paymentMethod === "COD"}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
+                  onChange={(e) =>
+                    setPaymentMethod(e.target.value)
+                  }
                 />
-                Cash on Delivery
+
+                <span>
+                  <strong>Cash on Delivery</strong>
+                  <small>Pay when your order arrives.</small>
+                </span>
               </label>
 
               <label className="payment-option">
@@ -203,14 +299,22 @@ const Checkout = () => {
                   name="payment"
                   value="Online"
                   checked={paymentMethod === "Online"}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
+                  onChange={(e) =>
+                    setPaymentMethod(e.target.value)
+                  }
                 />
-                Online Payment (Demo only)
+
+                <span>
+                  <strong>Online Payment</strong>
+                  <small>
+                    Demo only – payment gateway is not connected.
+                  </small>
+                </span>
               </label>
             </section>
 
             {error && (
-              <p style={{ color: "red", marginBottom: "12px" }}>
+              <p className="checkout-error" role="alert">
                 {error}
               </p>
             )}
@@ -218,92 +322,124 @@ const Checkout = () => {
             <button
               type="submit"
               className="place-order-btn"
-              disabled={loading}
+              disabled={loading || updatingCart}
             >
-              {loading ? "Placing Order..." : "Place Your Order"}
+              {loading
+                ? "Placing Your Order..."
+                : "Place Your Order →"}
             </button>
           </form>
 
-          <div className="checkout-summary">
-            <h2>3. Order Summary</h2>
+          <aside className="checkout-summary">
 
-            {cartItems.map((item) => (
-              <div
-                className="checkout-product"
-                key={`${item.category}-${item.id}`}
-              >
-                <img src={item.image} alt={item.name} />
+            <div className="checkout-summary-heading">
+              <span className="checkout-step">03</span>
+              <h2>Your Order</h2>
+            </div>
 
-                <div className="checkout-product-info">
-                  <h4>{item.name}</h4>
-                  <p>{item.price}</p>
+            <div className="checkout-products-list">
+              {cartItems.map((item) => (
+                <div
+                  className="checkout-product"
+                  key={`${item.category}-${item.id}`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    loading="lazy"
+                  />
 
-                  <div className="checkout-quantity">
+                  <div className="checkout-product-info">
+                    <h4>{item.name}</h4>
+
+                    <p className="checkout-product-price">
+                      {item.price}
+                    </p>
+
+                    <div className="checkout-quantity">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleQuantityChange(
+                            item,
+                            item.quantity - 1
+                          )
+                        }
+                        disabled={
+                          item.quantity === 1 ||
+                          updatingCart
+                        }
+                      >
+                        −
+                      </button>
+
+                      <span>{item.quantity}</span>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleQuantityChange(
+                            item,
+                            item.quantity + 1
+                          )
+                        }
+                        disabled={updatingCart}
+                      >
+                        +
+                      </button>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() =>
-                        updateQuantity(
-                          item.id,
-                          item.category,
-                          item.quantity - 1
-                        )
-                      }
-                      disabled={item.quantity === 1}
+                      className="checkout-remove"
+                      onClick={() => handleRemove(item)}
+                      disabled={updatingCart}
                     >
-                      -
-                    </button>
-
-                    <span>{item.quantity}</span>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        updateQuantity(
-                          item.id,
-                          item.category,
-                          item.quantity + 1
-                        )
-                      }
-                    >
-                      +
+                      Remove
                     </button>
                   </div>
-
-                  <button
-                    type="button"
-                    className="checkout-remove"
-                    onClick={() =>
-                      removeFromCart(item.id, item.category)
-                    }
-                  >
-                    Remove
-                  </button>
                 </div>
+              ))}
+            </div>
+
+            <div className="checkout-price-summary">
+              <div className="summary-line">
+                <span>Subtotal</span>
+                <span>
+                  ₹{totalPrice.toLocaleString("en-IN")}
+                </span>
               </div>
-            ))}
 
-            <div className="summary-line">
-              <span>Subtotal</span>
-              <span>₹{totalPrice.toLocaleString("en-IN")}</span>
+              <div className="summary-line">
+                <span>Delivery Charges</span>
+                <span
+                  className={
+                    deliveryCharge === 0 ? "free-delivery" : ""
+                  }
+                >
+                  {deliveryCharge === 0
+                    ? "FREE"
+                    : `₹${deliveryCharge}`}
+                </span>
+              </div>
+
+              <div className="summary-divider"></div>
+
+              <div className="summary-total">
+                <strong>Order Total</strong>
+                <strong>
+                  ₹{grandTotal.toLocaleString("en-IN")}
+                </strong>
+              </div>
+
+              <p className="checkout-note">
+                Your order details will be confirmed after placing the order.
+              </p>
             </div>
-
-            <div className="summary-line">
-              <span>Delivery Charges</span>
-              <span>
-                {deliveryCharge === 0 ? "FREE" : `₹${deliveryCharge}`}
-              </span>
-            </div>
-
-            <hr />
-
-            <div className="summary-total">
-              <strong>Order Total</strong>
-              <strong>₹{grandTotal.toLocaleString("en-IN")}</strong>
-            </div>
-          </div>
+          </aside>
         </div>
       )}
-    </div>
+    </main>
   );
 };
 

@@ -1,80 +1,122 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import {
-  MapPin,
   Search,
-  ShoppingCart,
+  ShoppingBag,
   Moon,
   Sun,
+  UserRound,
+  Package,
+  ChevronDown,
+  X,
 } from "lucide-react";
+
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { useTheme } from "../../context/ThemeContext";
-import { allProducts } from "../../data/products";
+import API from "../../api/axios";
 import "./Navbar.css";
 
 const Navbar = () => {
   const navigate = useNavigate();
+
   const { totalItems } = useCart();
   const { darkMode, toggleTheme } = useTheme();
 
   const [searchText, setSearchText] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [suggestionsLoading, setSuggestionsLoading] = useState(false);
+  const [showAccount, setShowAccount] = useState(false);
 
   const [currentUser, setCurrentUser] = useState(() =>
     JSON.parse(localStorage.getItem("loggedInUser") || "null")
   );
 
   const searchRef = useRef(null);
+  const accountRef = useRef(null);
 
-  const filteredProducts = allProducts.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(searchText.toLowerCase());
+  // Fetch live product suggestions from backend
+  useEffect(() => {
+    const query = searchText.trim();
 
-    const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+    if (!query) {
+      setSuggestions([]);
+      setSuggestionsLoading(false);
+      return;
+    }
 
-    return matchesSearch && matchesCategory;
-  });
+    const timer = setTimeout(async () => {
+      try {
+        setSuggestionsLoading(true);
 
-  const suggestions = filteredProducts.slice(0, 6);
+        const response = await API.get("/products", {
+          params: {
+            search: query,
+            limit: 6,
+          },
+        });
 
+        setSuggestions(response.data.products || []);
+      } catch (err) {
+        console.error("Search suggestions error:", err);
+        setSuggestions([]);
+      } finally {
+        setSuggestionsLoading(false);
+      }
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [searchText]);
+
+  // Open product details
   const handleProductClick = (product) => {
-    navigate("/product-details", {
-      state: { product },
-    });
-
     setSearchText("");
+    setSuggestions([]);
     setShowSuggestions(false);
+
+    navigate(`/product-details/${product._id}`);
   };
 
+  // Open search results
   const handleSearch = () => {
-    if (!searchText.trim()) return;
+    const query = searchText.trim();
 
-    navigate("/search", {
-      state: {
-        searchText: searchText,
-        category: selectedCategory,
-      },
-    });
+    if (!query) return;
 
     setShowSuggestions(false);
+
+    navigate(`/search?search=${encodeURIComponent(query)}`);
   };
 
+  // Logout
   const handleLogout = () => {
+    // Remove authentication and user data
+    localStorage.removeItem("token");
     localStorage.removeItem("loggedInUser");
+    localStorage.removeItem("cartItems");
+
+    // Clear Navbar user state
     setCurrentUser(null);
-    navigate("/");
+    setShowAccount(false);
+
+    // Notify CartContext and other components
+    window.dispatchEvent(new Event("userChanged"));
+
+    // Redirect to home
+    navigate("/", { replace: true });
   };
 
+  // Sync logged-in user
   useEffect(() => {
     const syncUser = () => {
-      setCurrentUser(
-        JSON.parse(localStorage.getItem("loggedInUser") || "null")
-      );
+      const savedUser = localStorage.getItem("loggedInUser");
+
+      try {
+        setCurrentUser(savedUser ? JSON.parse(savedUser) : null);
+      } catch {
+        setCurrentUser(null);
+      }
     };
 
     window.addEventListener("storage", syncUser);
@@ -86,6 +128,7 @@ const Navbar = () => {
     };
   }, []);
 
+  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -94,11 +137,19 @@ const Navbar = () => {
       ) {
         setShowSuggestions(false);
       }
+
+      if (
+        accountRef.current &&
+        !accountRef.current.contains(event.target)
+      ) {
+        setShowAccount(false);
+      }
     };
 
     const handleEscape = (event) => {
       if (event.key === "Escape") {
         setShowSuggestions(false);
+        setShowAccount(false);
       }
     };
 
@@ -112,200 +163,222 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className="amazon-navbar">
+    <header className="boutique-navbar">
 
-      {/* Amazon Logo */}
+      {/* Brand Logo */}
       <div
-        className="nav-logo nav-hover"
+        className="boutique-brand"
         onClick={() => navigate("/")}
-        style={{ cursor: "pointer" }}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") navigate("/");
+        }}
       >
-        <span className="logo-text">
-          amazon<span>.in</span>
+        <span className="brand-name">
+          Your Store<span>.</span>
         </span>
-        <span className="logo-smile"></span>
+
+        <span className="brand-tagline">
+          A little something for everyone
+        </span>
       </div>
 
-      {/* Delivery Location */}
-      <div className="nav-location nav-hover">
-        <MapPin size={19} />
-        <div>
-          <span className="nav-small-text">Deliver to Nargis</span>
-          <span className="nav-bold-text">Jamshedpur 831012</span>
-        </div>
-      </div>
+      {/* Right Actions */}
+      <div className="boutique-actions">
 
-      {/* Search Bar */}
-      <div className="nav-search-wrapper" ref={searchRef}>
-        <div className="nav-search">
+        {/* Search */}
+        <div className="boutique-search-wrapper" ref={searchRef}>
+          <div className="boutique-search">
+            <Search size={19} />
 
-          <select
-            className="search-category"
-            value={selectedCategory}
-            onChange={(e) => {
-              setSelectedCategory(e.target.value);
-              if (searchText.trim()) {
+            <input
+              type="text"
+              placeholder="Search something lovely..."
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
                 setShowSuggestions(true);
-              }
-            }}
-          >
-            <option value="All">All</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Fashion">Fashion</option>
-            <option value="Kids">Kids</option>
-            <option value="Beauty">Beauty</option>
-            <option value="Cleaning">Cleaning</option>
-            <option value="Home Decor">Home</option>
-            <option value="Books">Books</option>
-            <option value="Winter Collection">Winter</option>
-          </select>
+              }}
+              onFocus={() => {
+                if (searchText.trim()) {
+                  setShowSuggestions(true);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleSearch();
+                if (e.key === "Escape") setShowSuggestions(false);
+              }}
+              aria-label="Search products"
+            />
 
-          <input
-            type="text"
-            placeholder="Search Amazon.in"
-            className="search-input"
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setShowSuggestions(true);
-            }}
-            onFocus={() => {
-              if (searchText.trim()) {
-                setShowSuggestions(true);
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleSearch();
-              }
-            }}
-          />
-
-          <button
-            className="search-button"
-            onClick={handleSearch}
-          >
-            <Search size={23} />
-          </button>
-        </div>
-
-        {/* Live Search Suggestions */}
-        {showSuggestions && searchText.trim() && (
-          <div className="search-suggestions">
-            {suggestions.length > 0 ? (
-              suggestions.map((product) => (
-                <div
-                  className="suggestion-item"
-                  key={`${product.category}-${product.id}`}
-                  onClick={() => handleProductClick(product)}
-                >
-                  <img src={product.image} alt={product.name} />
-
-                  <div className="suggestion-info">
-                    <span className="suggestion-name">
-                      {product.name}
-                    </span>
-
-                    <span className="suggestion-category">
-                      {product.category}
-                    </span>
-
-                    <span className="suggestion-price">
-                      {product.price}
-                    </span>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="no-suggestions">
-                No products found!
-              </div>
+            {searchText && (
+              <button
+                type="button"
+                className="search-clear"
+                onClick={() => {
+                  setSearchText("");
+                  setSuggestions([]);
+                  setShowSuggestions(false);
+                }}
+                aria-label="Clear search"
+              >
+                <X size={16} />
+              </button>
             )}
           </div>
-        )}
-      </div>
 
-      {/* Language */}
-      <div className="nav-language nav-hover">
-        <span className="india-flag">🇮🇳</span>
-        <span className="nav-bold-text">EN</span>
-        <span className="dropdown-arrow">▼</span>
-      </div>
+          {/* Live Search Suggestions */}
+          {showSuggestions && searchText.trim() && (
+            <div className="boutique-suggestions">
+              {suggestionsLoading ? (
+                <div className="no-suggestions">
+                  Searching products...
+                </div>
+              ) : suggestions.length > 0 ? (
+                <>
+                  {suggestions.map((product) => (
+                    <button
+                      type="button"
+                      className="boutique-suggestion-item"
+                      key={product._id}
+                      onClick={() => handleProductClick(product)}
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.title}
+                      />
 
-      {/* Dark / Light Mode */}
-      <button
-        className="theme-toggle-btn"
-        onClick={toggleTheme}
-        title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-        aria-label={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-      >
-        {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-        <span>{darkMode ? "Light" : "Dark"}</span>
-      </button>
+                      <div className="suggestion-info">
+                        <span className="suggestion-name">
+                          {product.title}
+                        </span>
 
-      {/* Account */}
-      <div className="nav-account nav-hover">
-        <span className="nav-small-text">
-          Hello, {currentUser ? currentUser.name : "Sign in"}
-        </span>
+                        <span className="suggestion-category">
+                          {product.category}
+                        </span>
 
-        <span className="nav-bold-text">
-          Account & Lists
-        </span>
+                        <span className="suggestion-price">
+                          ₹
+                          {Number(product.price).toLocaleString("en-IN")}
+                        </span>
+                      </div>
+                    </button>
+                  ))}
 
-        <div className="account-dropdown">
-          {currentUser ? (
-            <>
-              <button onClick={() => navigate("/profile")}>
-                Your Profile
-              </button>
-
-              <button onClick={() => navigate("/my-orders")}>
-                Your Orders
-              </button>
-
-              <button onClick={handleLogout}>
-                Sign Out
-              </button>
-            </>
-          ) : (
-            <>
-              <button onClick={() => navigate("/login")}>
-                Sign in
-              </button>
-
-              <p>
-                New customer?{" "}
-                <span onClick={() => navigate("/signup")}>
-                  Start here
-                </span>
-              </p>
-            </>
+                  <button
+                    type="button"
+                    className="view-all-suggestions"
+                    onClick={handleSearch}
+                  >
+                    View all results for "{searchText}"
+                    <span>→</span>
+                  </button>
+                </>
+              ) : (
+                <div className="no-suggestions">
+                  No products found. Try another search.
+                </div>
+              )}
+            </div>
           )}
         </div>
-      </div>
 
-      {/* Returns & Orders */}
-      <div
-        className="nav-orders nav-hover"
-        onClick={() => navigate("/my-orders")}
-        style={{ cursor: "pointer" }}
-      >
-        <span className="nav-small-text">Returns</span>
-        <span className="nav-bold-text">& Orders</span>
-      </div>
+        {/* Theme Toggle */}
+        <button
+          className="boutique-icon-btn theme-btn"
+          onClick={toggleTheme}
+          title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          aria-label="Toggle theme"
+        >
+          {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+        </button>
 
-      {/* Cart */}
-      <div
-        className="nav-cart nav-hover"
-        onClick={() => navigate("/cart")}
-        style={{ cursor: "pointer" }}
-      >
-        <ShoppingCart size={35} />
-        <span className="cart-count">{totalItems}</span>
-        <span className="nav-bold-text">Cart</span>
-      </div>
+        {/* Account */}
+        <div className="boutique-account-wrapper" ref={accountRef}>
+          <button
+            className="boutique-icon-btn"
+            onClick={() => setShowAccount(!showAccount)}
+            aria-label="Account menu"
+          >
+            <UserRound size={21} />
+            <ChevronDown size={14} />
+          </button>
 
+          {showAccount && (
+            <div className="boutique-account-dropdown">
+              <p className="account-greeting">
+                Hello, {currentUser ? currentUser.name : "there"}!
+              </p>
+
+              {currentUser ? (
+                <>
+                  <button
+                    onClick={() => {
+                      navigate("/profile");
+                      setShowAccount(false);
+                    }}
+                  >
+                    <UserRound size={17} />
+                    Your Profile
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      navigate("/my-orders");
+                      setShowAccount(false);
+                    }}
+                  >
+                    <Package size={17} />
+                    Your Orders
+                  </button>
+
+                  <button onClick={handleLogout}>
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => {
+                      navigate("/login");
+                      setShowAccount(false);
+                    }}
+                  >
+                    Sign In
+                  </button>
+
+                  <p className="signup-text">
+                    New here?{" "}
+                    <span
+                      onClick={() => {
+                        navigate("/signup");
+                        setShowAccount(false);
+                      }}
+                    >
+                      Create an account
+                    </span>
+                  </p>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Shopping Bag */}
+        <button
+          className="boutique-cart-btn"
+          onClick={() => navigate("/cart")}
+          aria-label={`Shopping bag, ${totalItems} items`}
+        >
+          <ShoppingBag size={23} />
+
+          <span className="boutique-cart-count">
+            {totalItems}
+          </span>
+        </button>
+
+      </div>
     </header>
   );
 };

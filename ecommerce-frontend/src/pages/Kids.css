@@ -1,97 +1,400 @@
 
+/* =====================================
+   KIDS PAGE
+===================================== */
+
 .kids-page {
-  padding: 30px 40px;
-  background-color: #eaeded;
   min-height: 100vh;
+  background: #faf7f3;
+  color: #40362f;
+  overflow: hidden;
 }
 
-.kids-heading {
-  margin-bottom: 30px;
+/* =====================================
+   KIDS HERO - BACKGROUND VIDEO
+===================================== */
+
+.kids-hero {
+  width: 100%;
+  height: 480px;
+  min-height: 480px;
+  padding: 50px 9%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #40362f;
 }
 
-.kids-heading h1 {
-  font-size: 30px;
-  color: #111;
-  margin-bottom: 10px;
+/* BACKGROUND VIDEO */
+
+.kids-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  z-index: 0;
 }
 
-.kids-heading p {
-  font-size: 16px;
-  color: #565959;
+/* VIDEO OVERLAY */
+
+.kids-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(35, 27, 25, 0.76) 0%,
+    rgba(35, 27, 25, 0.52) 45%,
+    rgba(35, 27, 25, 0.16) 100%
+  );
 }
 
-/* Product Grid */
+/* HERO CONTENT */
+
+.kids-hero-content {
+  max-width: 550px;
+  width: 60%;
+  position: relative;
+  z-index: 2;
+}
+
+/* EYEBROW */
+
+.kids-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f1d5ce;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 23px;
+}
+
+/* HEADING */
+
+.kids-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -2px;
+  color: #fff;
+  margin: 0 0 20px;
+}
+
+.kids-hero h1 span {
+  color: #edc5bd;
+  font-style: italic;
+}
+
+/* DESCRIPTION */
+
+.kids-hero-content > p {
+  max-width: 430px;
+  color: #f5eee7;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+/* EXPLORE BUTTON */
+
+.kids-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: #a97570;
+  border: 1px solid #a97570;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.kids-explore-btn:hover {
+  background: #79534f;
+  border-color: #79534f;
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   PRODUCTS SECTION
+===================================== */
+
+.kids-products-section {
+  padding: 75px 7%;
+  scroll-margin-top: 30px;
+}
+
+.kids-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 23px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #e8ded7;
+}
+
+.kids-section-eyebrow {
+  color: #ae8079;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.kids-results-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: #443831;
+  margin: 12px 0 8px;
+}
+
+.kids-results-heading p {
+  font-size: 14px;
+  color: #88786e;
+  margin: 0;
+}
+
+.kids-product-count {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #947b70;
+  white-space: nowrap;
+  padding-bottom: 5px;
+}
+
+/* =====================================
+   PRODUCT GRID
+===================================== */
+
 .kids-product-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
-/* Product Card */
-.kids-product-card {
-  background-color: white;
-  padding: 15px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* =====================================
+   LOADING / ERROR / EMPTY STATES
+===================================== */
+
+.kids-state {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  color: #a97570;
 }
 
-.kids-product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+.kids-state h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #514139;
+  margin: 17px 0 8px;
 }
 
-.kids-product-card img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
-  border-radius: 4px;
-}
-
-.kids-product-info {
-  padding-top: 15px;
-}
-
-.kids-product-info h3 {
-  font-size: 17px;
-  color: #0f1111;
-  margin-bottom: 10px;
-}
-
-.kids-price {
-  font-size: 20px;
-  font-weight: bold;
-  color: #b12704;
-  margin-bottom: 15px;
-}
-
-.kids-product-info button {
-  width: 100%;
-  padding: 10px;
-  background-color: #ffd814;
-  border: none;
-  border-radius: 20px;
+.kids-state p {
   font-size: 14px;
+  color: #88786e;
+  line-height: 1.7;
+}
+
+.kids-state button {
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: #a97570;
+  color: white;
+  border: none;
   cursor: pointer;
 }
 
-.kids-product-info button:hover {
-  background-color: #f7ca00;
+.kids-loader {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #eadbd5;
+  border-top-color: #a97570;
+  border-radius: 50%;
+  animation: kids-spin 0.8s linear infinite;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .kids-product-grid {
-    grid-template-columns: repeat(2, 1fr);
+@keyframes kids-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-@media (max-width: 500px) {
+/* =====================================
+   BOTTOM EDITORIAL BANNER
+===================================== */
+
+.kids-bottom-banner {
+  margin: 0 7% 75px;
+  padding: 45px 30px;
+  background: #eee3dc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  color: #a97570;
+}
+
+.kids-bottom-banner > div > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a17c73;
+}
+
+.kids-bottom-banner h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  color: #493a32;
+  margin: 9px 0;
+}
+
+.kids-bottom-banner p {
+  font-size: 13px;
+  color: #88766c;
+  margin: 0;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode .kids-page {
+  background: #211d1b;
+  color: #f3e9df;
+}
+
+body.dark-mode .kids-hero {
+  background: #302521;
+}
+
+body.dark-mode .kids-hero h1 {
+  color: #fff;
+}
+
+body.dark-mode .kids-results-heading h2,
+body.dark-mode .kids-bottom-banner h2 {
+  color: #f3e9df;
+}
+
+body.dark-mode .kids-hero-content > p,
+body.dark-mode .kids-results-heading p,
+body.dark-mode .kids-bottom-banner p {
+  color: #c5b8ae;
+}
+
+body.dark-mode .kids-results-heading {
+  border-color: #493b35;
+}
+
+body.dark-mode .kids-state h3 {
+  color: #f3e9df;
+}
+
+body.dark-mode .kids-state p {
+  color: #c5b8ae;
+}
+
+body.dark-mode .kids-bottom-banner {
+  background: #302521;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
   .kids-product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .kids-hero {
+    height: 420px;
+    min-height: 420px;
+    padding: 50px 7%;
   }
 
-  .kids-page {
-    padding: 20px 15px;
+  .kids-hero-content {
+    width: 75%;
+  }
+
+  .kids-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+
+@media (max-width: 550px) {
+  .kids-hero {
+    height: 390px;
+    min-height: 390px;
+    padding: 45px 7%;
+  }
+
+  .kids-hero-content {
+    width: 100%;
+  }
+
+  .kids-hero h1 {
+    font-size: 45px;
+  }
+
+  .kids-hero-content > p {
+    font-size: 13px;
+  }
+
+  .kids-hero-overlay {
+    background: rgba(35, 27, 25, 0.58);
+  }
+
+  .kids-products-section {
+    padding: 50px 5%;
+  }
+
+  .kids-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .kids-results-heading h2 {
+    font-size: 29px;
+  }
+
+  .kids-product-grid {
+    gap: 12px;
+  }
+
+  .kids-bottom-banner {
+    margin: 0 5% 45px;
+    padding: 30px 16px;
+    gap: 13px;
+  }
+
+  .kids-bottom-banner h2 {
+    font-size: 21px;
+  }
+
+  .kids-bottom-banner p {
+    font-size: 11px;
+    line-height: 1.6;
   }
 }

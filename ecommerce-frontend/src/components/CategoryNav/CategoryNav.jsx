@@ -1,6 +1,6 @@
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./CategoryNav.css";
 
 const categories = [
@@ -8,30 +8,49 @@ const categories = [
   { name: "Men", slug: "men" },
   { name: "Women", slug: "women" },
   { name: "Kids", slug: "kids" },
-  { name: "Electronics", slug: "electronics" },
-  { name: "Home & Kitchen", slug: "home-kitchen" },
-  { name: "Cleaning", slug: "cleaning" },
   { name: "Winter Collection", slug: "winter-collection" },
-  { name: "Beauty", slug: "beauty" },
-  { name: "Books", slug: "books" },
+  { name: "Jewellery", slug: "jewellery" },
 ];
 
 const CategoryNav = () => {
+  const location = useLocation();
+
   return (
     <nav className="category-nav">
-      <Link to="/" className="category-all">
-        ☰ All
-      </Link>
+      <div className="category-nav-inner">
 
-      {categories.map((category) => (
         <Link
-          key={category.slug}
-          to={`/category/${category.slug}`}
-          className="category-link"
+          to="/"
+          className={`category-all ${
+            location.pathname === "/" ? "active" : ""
+          }`}
         >
-          {category.name}
+          <span className="category-all-icon">☰</span>
+          All
         </Link>
-      ))}
+
+        <span className="category-nav-divider"></span>
+
+        <div className="category-nav-links">
+          {categories.map((category) => {
+            const isActive =
+              location.pathname === `/category/${category.slug}`;
+
+            return (
+              <Link
+                key={category.slug}
+                to={`/category/${category.slug}`}
+                className={`category-link ${
+                  isActive ? "active" : ""
+                }`}
+              >
+                {category.name}
+              </Link>
+            );
+          })}
+        </div>
+
+      </div>
     </nav>
   );
 };

@@ -1,8 +1,10 @@
+
 import React, { useEffect, useState } from "react";
 import "./Fashion.css";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import API from "../api/axios";
+import ProductCard from "../components/ProductCard/ProductCard";
 
 const Fashion = () => {
   const { addToCart } = useCart();
@@ -15,16 +17,22 @@ const Fashion = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await API.get("/products", {
-          params: {
-            category: "Fashion",
-            limit: 100,
-          },
-        });
+        const [menResponse, womenResponse] = await Promise.all([
+          API.get("/products", {
+            params: { category: "Men", limit: 100 },
+          }),
+          API.get("/products", {
+            params: { category: "Women", limit: 100 },
+          }),
+        ]);
 
-        setProducts(response.data.products || []);
+        const menProducts = menResponse.data.products || [];
+        const womenProducts = womenResponse.data.products || [];
+
+        setProducts([...menProducts, ...womenProducts]);
       } catch (err) {
         setError("Unable to load fashion products.");
+        console.error("Fashion products error:", err);
       } finally {
         setLoading(false);
       }
@@ -41,63 +49,131 @@ const Fashion = () => {
     addToCart({
       id: product._id,
       name: product.title,
-      price: `₹${product.price.toLocaleString("en-IN")}`,
+      price: `₹${Number(product.price).toLocaleString("en-IN")}`,
       image: product.image,
       category: product.category,
     });
   };
 
-  if (loading) {
-    return <h2>Loading Fashion Products...</h2>;
-  }
+  const handleBuyNow = (product) => {
+    handleAddToCart(product);
+    navigate("/cart");
+  };
 
-  if (error) {
-    return <h2>{error}</h2>;
-  }
+  const scrollToProducts = () => {
+    document.getElementById("fashion-products")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <div className="fashion-page">
-      <div className="fashion-heading">
-        <h1>Fashion Collection</h1>
-        <p>
-          Discover the latest fashion trends and upgrade your everyday style.
+    <main className="fashion-page">
+
+      {/* FASHION VIDEO HERO */}
+
+      <section className="fashion-heading">
+
+        <video
+          className="fashion-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        >
+          <source src="/videos/fashion-hero.mp4" type="video/mp4" />
+          Your browser does not support video playback.
+        </video>
+
+        <div className="fashion-hero-overlay"></div>
+
+        <div className="fashion-hero-content">
+          <span className="fashion-eyebrow">
+            THE ART OF EVERYDAY STYLE
+          </span>
+
+          <h1>
+            Discover Your
+            <br />
+            Signature Style.
+          </h1>
+
+          <p>
+            Explore timeless fashion, beautiful silhouettes and
+            effortless styles curated for every moment.
+          </p>
+
+          <button
+            className="fashion-explore-btn"
+            onClick={scrollToProducts}
+          >
+            Explore Collection
+          </button>
+
+          <span className="fashion-hero-caption">
+            A COLLECTION FOR EVERY YOU
+          </span>
+        </div>
+
+      </section>
+
+      {/* LOADING */}
+
+      {loading && (
+        <p className="fashion-message">
+          Loading fashion products...
         </p>
-      </div>
+      )}
 
-      <div className="fashion-product-grid">
-        {products.length === 0 ? (
-          <h3>No Fashion Products Available</h3>
-        ) : (
-          products.map((product) => (
-            <div className="fashion-product-card" key={product._id}>
-              <img
-                src={product.image}
-                alt={product.title}
-                onClick={() => handleProductClick(product)}
-                style={{ cursor: "pointer" }}
-              />
+      {/* ERROR */}
 
-              <div className="fashion-product-info">
-                <h3
-                  onClick={() => handleProductClick(product)}
-                  style={{ cursor: "pointer" }}
-                >
-                  {product.title}
-                </h3>
+      {error && (
+        <p className="fashion-message fashion-error">
+          {error}
+        </p>
+      )}
 
-                <p className="fashion-price">
-                  ₹{product.price.toLocaleString("en-IN")}
-                </p>
+      {/* PRODUCTS */}
 
-                <button onClick={() => handleAddToCart(product)}>
-                  Add to Cart
-                </button>
-              </div>
+      {!loading && !error && (
+        <section
+          className="fashion-products-section"
+          id="fashion-products"
+        >
+
+          <div className="fashion-results-heading">
+            <div>
+              <span className="fashion-section-eyebrow">
+                CURATED FOR YOU
+              </span>
+              <h2>Explore Your Style</h2>
             </div>
-          ))
-        )}
-      </div>
-    </div>
+
+            <span>{products.length} Products</span>
+          </div>
+
+          {products.length === 0 ? (
+            <p className="fashion-message">
+              No fashion products available.
+            </p>
+          ) : (
+            <div className="fashion-product-grid">
+              {products.map((product) => (
+                <ProductCard
+                  key={product._id}
+                  product={product}
+                  onProductClick={handleProductClick}
+                  onAddToCart={handleAddToCart}
+                  onBuyNow={handleBuyNow}
+                />
+              ))}
+            </div>
+          )}
+
+        </section>
+      )}
+
+    </main>
   );
 };
 

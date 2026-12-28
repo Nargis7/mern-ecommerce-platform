@@ -1,9 +1,10 @@
+
 import React, { useEffect, useState } from "react";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import API from "../api/axios";
 import "./Fashion.css";
-
+import "./Women.css";
 const Women = () => {
   const { addToCart } = useCart();
   const navigate = useNavigate();
@@ -12,6 +13,7 @@ const Women = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // FETCH WOMEN PRODUCTS
   useEffect(() => {
     const fetchWomenProducts = async () => {
       try {
@@ -24,7 +26,7 @@ const Women = () => {
 
         setProducts(response.data.products || []);
       } catch (err) {
-        setError("Women's products load nahi ho paaye.");
+        setError("Women's collection could not be loaded.");
       } finally {
         setLoading(false);
       }
@@ -33,6 +35,7 @@ const Women = () => {
     fetchWomenProducts();
   }, []);
 
+  // ADD TO CART
   const handleAddToCart = (product) => {
     addToCart({
       id: product._id,
@@ -43,54 +46,198 @@ const Women = () => {
     });
   };
 
+  // PRODUCT DETAILS
   const handleProductClick = (product) => {
     navigate(`/product-details/${product._id}`);
   };
 
   return (
-    <div className="fashion-page">
-      <div className="fashion-heading">
-        <h1>Women's Fashion Collection</h1>
-        <p>Discover beautiful styles and the latest trends for women.</p>
-      </div>
+    <main className="fashion-page women-page">
 
-      {loading && <p>Loading Women's Products...</p>}
-      {error && <p>{error}</p>}
+      {/* WOMEN HERO - FULL BACKGROUND VIDEO */}
 
-      {!loading && !error && products.length === 0 && (
-        <p>No Women's products available.</p>
+      <section className="women-hero">
+
+        <video
+          className="women-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        >
+          <source
+            src="/videos/women-fashion.mp4"
+            type="video/mp4"
+          />
+
+          Your browser does not support video playback.
+        </video>
+
+        {/* DARK OVERLAY */}
+
+        <div className="women-hero-overlay"></div>
+
+        {/* HERO CONTENT */}
+
+        <div className="fashion-hero-content">
+
+          <span className="fashion-eyebrow">
+            THE ART OF FEMININE STYLE
+          </span>
+
+          <h1>
+            Elegance in
+            <br />
+            Every Detail.
+          </h1>
+
+          <p>
+            Explore graceful silhouettes, timeless essentials
+            and beautiful styles made to celebrate you.
+          </p>
+
+          <span className="fashion-hero-caption">
+            A COLLECTION FOR HER
+          </span>
+
+        </div>
+
+      </section>
+
+      {/* COLLECTION HEADING */}
+
+      <section className="fashion-collection-heading">
+
+        <span className="fashion-eyebrow">
+          CURATED FOR YOU
+        </span>
+
+        <h2>The Women's Collection</h2>
+
+        <p>
+          Beautiful details. Effortless elegance. Your own style.
+        </p>
+
+        <div className="fashion-heading-line"></div>
+
+      </section>
+
+      {/* LOADING */}
+
+      {loading && (
+        <p className="fashion-status">
+          Loading women's collection...
+        </p>
       )}
 
-      <div className="fashion-product-grid">
-        {products.map((product) => (
-          <div className="fashion-product-card" key={product._id}>
-            <img
-              src={product.image}
-              alt={product.title}
-              onClick={() => handleProductClick(product)}
-              style={{ cursor: "pointer" }}
-            />
+      {/* ERROR */}
 
-            <div className="fashion-product-info">
-              <h3
-                onClick={() => handleProductClick(product)}
-                style={{ cursor: "pointer" }}
+      {error && (
+        <p className="fashion-status fashion-error">
+          {error}
+        </p>
+      )}
+
+      {/* EMPTY PRODUCTS */}
+
+      {!loading && !error && products.length === 0 && (
+        <p className="fashion-status">
+          No women's products available right now.
+        </p>
+      )}
+
+      {/* WOMEN PRODUCTS */}
+
+      {!loading && !error && products.length > 0 && (
+
+        <section className="fashion-product-section">
+
+          <div className="fashion-product-grid">
+
+            {products.map((product) => (
+
+              <article
+                className="fashion-product-card"
+                key={product._id}
               >
-                {product.title}
-              </h3>
 
-              <p className="fashion-price">
-                ₹{product.price.toLocaleString("en-IN")}
-              </p>
+                {/* PRODUCT IMAGE */}
 
-              <button onClick={() => handleAddToCart(product)}>
-                Add to Cart
-              </button>
-            </div>
+                <div
+                  className="fashion-product-image"
+                  onClick={() => handleProductClick(product)}
+                >
+
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                  />
+
+                  <span className="fashion-image-label">
+                    THE EDIT
+                  </span>
+
+                </div>
+
+                {/* PRODUCT INFORMATION */}
+
+                <div className="fashion-product-info">
+
+                  <span className="fashion-product-category">
+                    {product.brand || "WOMEN'S COLLECTION"}
+                  </span>
+
+                  <h3
+                    onClick={() => handleProductClick(product)}
+                  >
+                    {product.title}
+                  </h3>
+
+                  <p className="fashion-price">
+                    ₹{product.price.toLocaleString("en-IN")}
+                  </p>
+
+                  <button
+                    className="fashion-cart-button"
+                    onClick={() => handleAddToCart(product)}
+                  >
+                    Add to Cart
+                  </button>
+
+                </div>
+
+              </article>
+
+            ))}
+
           </div>
-        ))}
-      </div>
-    </div>
+
+        </section>
+
+      )}
+
+      {/* BOTTOM EDITORIAL */}
+
+      <section className="fashion-bottom-note">
+
+        <span className="fashion-eyebrow">
+          BEAUTY IN EVERY MOMENT
+        </span>
+
+        <h2>
+          Wear what makes
+          <br />
+          you feel beautiful.
+        </h2>
+
+        <p>
+          CELEBRATE YOUR OWN KIND OF ELEGANCE.
+        </p>
+
+      </section>
+
+    </main>
   );
 };
 
