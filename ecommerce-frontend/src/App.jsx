@@ -16,15 +16,12 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 import MyOrders from "./pages/MyOrders";
 import WinterCollection from "./pages/WinterCollection";
-import Books from "./pages/Books";
 import Beauty from "./pages/Beauty";
 import Fashion from "./pages/Fashion";
 import Men from "./pages/Men";
 import Women from "./pages/Women";
 import Jewellery from "./pages/Jewellery";
-import HomeDecor from "./pages/HomeDecor";
 import Cleaning from "./pages/Cleaning";
-import Electronics from "./pages/Electronics";
 import Kids from "./pages/Kids";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
@@ -75,9 +72,7 @@ function App() {
             <Route path="/" element={<Home />} />
 
             <Route path="/category/kids" element={<Kids />} />
-            <Route path="/category/electronics" element={<Electronics />} />
             <Route path="/category/cleaning" element={<Cleaning />} />
-            <Route path="/category/home-kitchen" element={<HomeDecor />} />
 
             <Route path="/category/fashion" element={<Fashion />} />
             <Route path="/category/men" element={<Men />} />
@@ -89,7 +84,6 @@ function App() {
             />
 
             <Route path="/category/beauty" element={<Beauty />} />
-            <Route path="/category/books" element={<Books />} />
 
             <Route
               path="/category/winter-collection"
