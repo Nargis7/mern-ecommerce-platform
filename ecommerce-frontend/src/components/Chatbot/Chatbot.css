@@ -1,0 +1,258 @@
+
+.chatbot-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+.chatbot-toggle {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #493b32;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.chatbot-window {
+  width: 360px;
+  height: 520px;
+  max-height: calc(100dvh - 40px);
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+}
+
+.chatbot-header {
+  background: #493b32;
+  color: white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatbot-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chatbot-header h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.chatbot-header span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.chatbot-close {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #faf7f3;
+}
+
+.chat-message {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.chat-message.user {
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8ded5;
+  color: #493b32;
+}
+
+.chat-message.user .chat-avatar {
+  background: #493b32;
+  color: white;
+}
+
+.chat-content {
+  max-width: 85%;
+  background: white;
+  padding: 11px;
+  border-radius: 10px;
+  color: #333;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.chat-message.user .chat-content {
+  background: #493b32;
+  color: white;
+}
+
+.chat-content p {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.chat-products {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.chat-product-card {
+  display: flex;
+  gap: 10px;
+  background: #faf7f3;
+  padding: 8px;
+  border-radius: 8px;
+  color: #333;
+}
+
+.chat-product-card img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  background: white;
+  border-radius: 6px;
+}
+
+.chat-product-card h4 {
+  font-size: 12px;
+  margin: 2px 0 5px;
+}
+
+.chat-product-card strong,
+.chat-product-card del,
+.chat-product-card span {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.chat-product-card del {
+  color: #888;
+}
+
+.chat-product-card span {
+  color: #16834a;
+}
+
+.chat-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.chatbot-input {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.chatbot-input input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ddd;
+  border-radius: 22px;
+  padding: 11px 14px;
+  outline: none;
+  font-size: 13px;
+}
+
+.chatbot-input input:focus {
+  border-color: #493b32;
+}
+
+.chatbot-input button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #493b32;
+  color: white;
+  cursor: pointer;
+}
+
+.chatbot-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .chatbot-container {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .chatbot-window {
+    width: min(360px, calc(100vw - 24px));
+    height: min(520px, calc(100dvh - 30px));
+  }
+}
+
+/* Cart total */
+
+.chat-cart-total {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  margin-top: 8px;
+  border-top: 1px solid #e8e0d9;
+  font-size: 13px;
+}
+
+/* Order card */
+
+.chat-order-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  background: #faf7f3;
+  border-radius: 10px;
+}
+
+.chat-order-card > strong {
+  font-size: 13px;
+}
+
+.chat-order-card > span {
+  font-size: 12px;
+  color: #66564c;
+}

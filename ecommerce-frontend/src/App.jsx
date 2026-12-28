@@ -11,6 +11,9 @@ import Navbar from "./components/Navbar/Navbar";
 import CategoryNav from "./components/CategoryNav/CategoryNav";
 import Footer from "./components/Footer/Footer";
 
+// Chatbot
+import Chatbot from "./components/Chatbot/Chatbot";
+
 import { CartProvider } from "./context/CartContext";
 import { ThemeProvider } from "./context/ThemeContext";
 
@@ -107,6 +110,7 @@ function App() {
             <Route path="/search" element={<SearchResults />} />
 
             {/* Protected Routes */}
+
             <Route
               path="/cart"
               element={
@@ -143,6 +147,9 @@ function App() {
           </Routes>
 
           {!hideLayout && <Footer />}
+
+          {/* AI E-commerce Chatbot */}
+          {!hideLayout && <Chatbot />}
         </>
       </CartProvider>
     </ThemeProvider>
