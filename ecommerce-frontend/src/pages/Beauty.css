@@ -1,0 +1,316 @@
+
+/* =====================================
+   BEAUTY PAGE - MAIN THEME
+===================================== */
+
+.beauty-page {
+  width: 100%;
+  min-height: 70vh;
+  background: #faf7f3;
+  color: #40362f;
+  font-family: inherit;
+}
+
+/* =====================================
+   BEAUTY HERO SECTION
+===================================== */
+
+.beauty-hero {
+  position: relative;
+  width: 100%;
+  height: 590px;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #493b32;
+  color: #fff;
+}
+
+.beauty-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.beauty-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(35, 27, 24, 0.78) 0%,
+      rgba(35, 27, 24, 0.48) 48%,
+      rgba(35, 27, 24, 0.12) 100%
+    );
+}
+
+.beauty-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 650px;
+  max-width: 90%;
+  padding: 70px 0 70px 9%;
+}
+
+.beauty-hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  color: #e7c8bd;
+}
+
+.beauty-hero-content h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 0 0 24px;
+}
+
+.beauty-hero-content p {
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #eee5df;
+  margin-bottom: 32px;
+}
+
+.beauty-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e7c8bd;
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.beauty-hero-link:hover {
+  color: #e7c8bd;
+}
+
+.beauty-hero-link span {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.beauty-hero-link:hover span {
+  transform: translateY(4px);
+}
+
+/* Hero Bottom */
+
+.beauty-hero-bottom {
+  position: absolute;
+  z-index: 2;
+  bottom: 25px;
+  left: 9%;
+  right: 9%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #eee5df;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   BEAUTY INTRODUCTION
+===================================== */
+
+.beauty-heading {
+  text-align: center;
+  padding: 85px 20px 65px;
+}
+
+.beauty-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: #b77d79;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.beauty-heading h2 {
+  margin: 0 0 17px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  color: #493b32;
+}
+
+.beauty-heading p {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #897c73;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   BEAUTY PRODUCTS SECTION
+===================================== */
+
+.beauty-products-section {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 6% 90px;
+}
+
+.beauty-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 22px;
+}
+
+/* Loading / Error / Empty Messages */
+
+.beauty-message {
+  text-align: center;
+  padding: 65px 20px;
+  color: #897c73;
+  font-size: 15px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+  .beauty-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .beauty-hero {
+    height: 530px;
+  }
+}
+
+@media (max-width: 768px) {
+  .beauty-hero {
+    height: 500px;
+    min-height: 450px;
+  }
+
+  .beauty-hero-content {
+    padding: 60px 7%;
+    max-width: 100%;
+  }
+
+  .beauty-hero-content h1 {
+    font-size: 46px;
+  }
+
+  .beauty-hero-content p {
+    font-size: 13px;
+    max-width: 390px;
+  }
+
+  .beauty-hero-bottom {
+    left: 7%;
+    right: 7%;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .beauty-heading {
+    padding: 65px 18px 45px;
+  }
+
+  .beauty-products-section {
+    padding: 0 5% 65px;
+  }
+
+  .beauty-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .beauty-hero {
+    height: 460px;
+    min-height: 420px;
+  }
+
+  .beauty-hero-content {
+    padding: 45px 6%;
+  }
+
+  .beauty-hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  .beauty-hero-content h1 {
+    font-size: 38px;
+  }
+
+  .beauty-hero-content p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .beauty-hero-link {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .beauty-hero-bottom {
+    bottom: 17px;
+    font-size: 7px;
+  }
+
+  .beauty-heading h2 {
+    font-size: 32px;
+  }
+
+  .beauty-heading p {
+    font-size: 12px;
+  }
+
+  .beauty-products-section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .beauty-product-grid {
+    gap: 15px 10px;
+  }
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode .beauty-page {
+  background: #211e1c;
+  color: #f3e9e2;
+}
+
+body.dark-mode .beauty-heading h2 {
+  color: #f3e9e2;
+}
+
+body.dark-mode .beauty-heading p,
+body.dark-mode .beauty-message {
+  color: #b9aaa0;
+}
+
+body.dark-mode .beauty-eyebrow {
+  color: #d49a94;
+}
